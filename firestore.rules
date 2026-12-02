@@ -63,6 +63,16 @@ service cloud.firestore {
     // القراءة: التجزئة للجميع، والجملة للتجار المعتمدين والرقابة فقط.
     // سجل الأسعار h يُضاف إليه فقط ولا يُعدَّل ما سبق.
     match /items/{id} {
+      // الوقت: يجب أن يكون ضمن 10 دقائق من وقت الخادم (يمنع ساعة جهاز خاطئة أو معدَّلة).
+      function tOk(v) {
+        return v is number
+          && v >= request.time.toMillis() - 600000
+          && v <= request.time.toMillis() + 600000;
+      }
+      // عنصر السجل: {t, p} فقط وكلاهما رقم.
+      function hShape(x) {
+        return x is map && x.keys().hasOnly(['t', 'p']) && x.t is number && x.p is number;
+      }
       function okItem(d) {
         return d.keys().hasOnly(['uid', 'role', 'cid', 'barcode', 'name', 'kind', 'type', 'pack', 'exp', 'price', 'prev', 't', 'h'])
           && d.keys().hasAll(['uid', 'role', 'cid', 'barcode', 'name', 'kind', 'type', 'pack', 'exp', 'price', 'prev', 't', 'h'])
@@ -75,18 +85,22 @@ service cloud.firestore {
           && opt(d.pack, 60) && opt(d.exp, 10)
           && d.price is number && d.price > 0 && d.price < 1000000000
           && (d.prev == null || d.prev is number)
-          && d.t is number
+          && tOk(d.t)
           && d.h is list && d.h.size() >= 1 && d.h.size() <= 1000
+          && hShape(d.h[d.h.size() - 1])
           && d.h[d.h.size() - 1].p == d.price;
       }
       allow read: if resource.data.role == 'retail' || approved() || isAdmin();
-      allow create: if approved() && okItem(request.resource.data) && request.resource.data.h.size() == 1;
+      allow create: if approved() && okItem(request.resource.data) && request.resource.data.h.size() == 1
+                    && tOk(request.resource.data.h[0].t);
       allow update: if approved() && resource.data.uid == request.auth.uid
                     && okItem(request.resource.data)
                     && request.resource.data.cid == resource.data.cid
                     && request.resource.data.barcode == resource.data.barcode
-                    && request.resource.data.h.size() >= resource.data.h.size()
-                    && request.resource.data.h[0:resource.data.h.size()] == resource.data.h;
+                    && request.resource.data.h[0:resource.data.h.size()] == resource.data.h
+                    && (request.resource.data.h.size() == resource.data.h.size()
+                        || (request.resource.data.h.size() == resource.data.h.size() + 1
+                            && tOk(request.resource.data.h[request.resource.data.h.size() - 1].t)));
       allow delete: if (approved() && resource.data.uid == request.auth.uid) || isAdmin();
     }
 

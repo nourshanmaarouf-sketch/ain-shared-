@@ -99,8 +99,8 @@ input::placeholder,textarea::placeholder{color:#838e89}
 @media (prefers-reduced-motion:reduce){.sk i{animation:none}}
 button:focus-visible,a:focus-visible{outline:3px solid rgba(200,163,93,.65);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-#rm{position:fixed;inset:0;background:rgba(6,19,15,.62);z-index:30;display:flex;align-items:flex-end;justify-content:center}
-#rm .rsh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;box-shadow:0 -14px 40px -12px rgba(0,0,0,.45)}
+#rm,#am{position:fixed;inset:0;background:rgba(6,19,15,.62);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+#rm .rsh,#am .rsh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;box-shadow:0 -14px 40px -12px rgba(0,0,0,.45)}
 .stars{display:flex;gap:4px;justify-content:center;direction:ltr;margin:10px 0 4px}
 .stars button{border:0;background:none;font-size:42px;line-height:1;color:#d8d2bf;padding:2px 4px;min-height:48px;min-width:48px;transition:transform .12s,color .12s}
 .stars button.on{color:var(--au)}
@@ -123,6 +123,9 @@ nav button{max-width:190px}
 .stk{position:sticky;top:calc(48px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0 -16px 8px;padding:8px 16px 2px;box-shadow:0 10px 10px -12px rgba(10,33,27,.35)}
 .stk input{margin:0}.stk .chips{margin:8px 0 0;padding-bottom:6px}
 .btn.s.pgm{margin:6px 0 14px}
+#net{position:fixed;left:0;right:0;bottom:max(var(--nvh,0px),env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;background:#7a2018;color:#fff;font-size:13px;font-weight:600;padding:7px 12px;text-align:center}
+#net[hidden]{display:none}#net button[hidden]{display:none}
+@media print{#net{display:none!important}}
 @media (prefers-reduced-motion:reduce){#cb{transition:none!important}}
 @media print{#cb{display:none!important}}
 </style>
@@ -141,6 +144,7 @@ nav button{max-width:190px}
 <main id="m"></main>
 <footer class="cr">إعداد: م. نورشان حسان معروف</footer>
 <nav id="nv"></nav>
+<div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
@@ -220,11 +224,20 @@ if(!sh)return err('اكتب اسم المنشأة');if(!$('#ow').value.trim())re
 if(!/^09\d{8}$/.test(ph))return err('رقم الهاتف يجب أن يكون بصيغة 09XXXXXXXX');
 if(pw.length<6)return err('كلمة المرور قصيرة');
 if(!L)return err('حدّد موقع المنشأة أولاً');
-LG=true;try{const c=await FB.createUserWithEmailAndPassword(FB.auth,em(ph),pw),id=c.user.uid;
-await FB.setDoc(FB.doc(FB.db,'shops',id),{role:$('#rl').value,shop:sh,hood:$('#hd').value.trim(),lat:L.lat,lng:L.lng,status:'pending',created:Date.now()});
-await FB.setDoc(FB.doc(FB.db,'private',id),{phone:ph,own:$('#ow').value.trim(),act:$('#ac').value.trim(),reg:$('#rg').value.trim()});
+if(LG)return;LG=true;let cu=null,sent=false;
+try{let u;
+try{u=(await FB.createUserWithEmailAndPassword(FB.auth,em(ph),pw)).user}
+catch(x){if(!x||x.code!='auth/email-already-in-use')throw x;
+const dup={code:'auth/email-already-in-use'};
+try{u=(await FB.signInWithEmailAndPassword(FB.auth,em(ph),pw)).user}catch(x2){throw dup}
+if((await gd(FB.doc(FB.db,'shops',u.uid))).exists())throw dup}
+cu=u;const bt=FB.writeBatch(FB.db);
+bt.set(FB.doc(FB.db,'shops',u.uid),{role:$('#rl').value,shop:sh,hood:$('#hd').value.trim(),lat:L.lat,lng:L.lng,status:'pending',created:Date.now()});
+bt.set(FB.doc(FB.db,'private',u.uid),{phone:ph,own:$('#ow').value.trim(),act:$('#ac').value.trim(),reg:$('#rg').value.trim()});
+await bt.commit();sent=true;
 await FB.signOut(FB.auth);LG=false;go('home');toast('أُرسل الطلب. بانتظار موافقة الرقابة التموينية')}
-catch(x){LG=false;FB.signOut(FB.auth).catch(()=>{});err(x.code=='auth/email-already-in-use'?'هذا الرقم مسجل مسبقاً':'تعذّر إرسال الطلب، تحقق من الاتصال وحاول مرة أخرى')}}
+catch(x){if(cu&&!sent){try{await FB.deleteUser(cu)}catch(x3){}}try{await FB.signOut(FB.auth)}catch(x4){}LG=false;
+err(x&&x.code=='auth/email-already-in-use'?'هذا الرقم مسجل مسبقاً':'تعذّر إرسال الطلب، تحقق من الاتصال وحاول مرة أخرى')}}
 
 function vMy(){const u=me(),l=D.i.filter(i=>i.uid==u.id);
 return `<div class="card"><h2>${e(u.shop)}</h2><p class="mu">${RL[u.role]} · ${l.length} / 1000 مادة</p></div>`+`<div id="myl">${myL()}</div>`}
@@ -319,7 +332,7 @@ else if(u.role=='admin'){nav=[['req','الطلبات'],['cl','الشكاوى'],[
 else{nav=[['my','موادي'],['mk','السوق'],['add','إضافة مادة'],['acc','حسابي']];if(!['add','acc','mk'].includes(view))view='my';h=view=='add'?vAdd():view=='acc'?vAcc():view=='mk'?vMk():vMy()}
 $('#rb').textContent=u?(u.role=='admin'?'منظومة الضابطة والرقابة التموينية':'منظومة ضبط الأسعار'):(view=='home'?'يرجى اختيار صفة الدخول':'منظومة الرقابة التموينية');
 $('#m').innerHTML=h;
-$('#nv').innerHTML=nav.map(n=>`<button class="${view==n[0]||(view=='fb'&&n[0]=='tr')||(view=='mg'&&n[0]=='all')?'on':''}" onclick="go('${n[0]}')">${NI[n[0]]||''}<span>${n[1]}</span></button>`).join('');if(u&&view=='acc')drawQR(u)}
+$('#nv').innerHTML=nav.map(n=>`<button class="${view==n[0]||(view=='fb'&&n[0]=='tr')||(view=='mg'&&n[0]=='all')?'on':''}" onclick="go('${n[0]}')">${NI[n[0]]||''}<span>${n[1]}</span></button>`).join('');if(u&&view=='acc')drawQR(u);{const nb=$('#nv');document.documentElement.style.setProperty('--nvh',(nb?nb.offsetHeight:0)+'px')}netUpd()}
 const NI={"req": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1z\"/><path d=\"M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16\"/></g><g stroke=\"url(#gd)\"><path d=\"M9 14l2 2 4-4.2\"/></g></svg>", "cl": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 7.5v3.6M12 13.4v.01\"/></g></svg>", "tr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M5 11v9h14v-9\"/><path d=\"M10 20v-5h4v5\"/></g><g stroke=\"url(#gd)\"><path d=\"M4 8l1.2-4A1 1 0 0 1 6.2 3h11.6a1 1 0 0 1 1 .8L20 8\"/><path d=\"M4 8a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 8\"/></g></svg>", "all": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M21 8l-9-5-9 5 9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 13v8\"/></g></svg>", "pr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 4v16h16\"/></g><g stroke=\"url(#gd)\"><path d=\"M8.5 16v-4M12.5 16V8.5M16.5 16v-6\"/></g></svg>", "my": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 6h11M9 12h11M9 18h11\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 6h.01M4.5 12h.01M4.5 18h.01\"/></g></svg>", "add": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 8v8M8 12h8\"/></g></svg>", "acc": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"8\" r=\"4\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5\"/></g></svg>"};
 /* ===== الإصدار 18: رؤية متبادلة، تجميع ذكي، دمج المواد، تصدير ===== */
 const dg=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776);
@@ -369,9 +382,22 @@ else if(bc)return err('اختر تاريخ انتهاء الصلاحية: الي
 const probe={barcode:bc,name:nm,kind:tp,pack:pk},old=o||D.i.find(i=>i.uid==u.id&&gk(i)==gk(probe));
 if(!old&&D.i.filter(i=>i.uid==u.id).length>=1000)return err('بلغت الحد الأقصى 1000 مادة');
 const cid=old?old.cid:(bc||'n'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')),id=old?old.id:u.id+'_'+cid;
-const t=Date.now(),sm=!!old&&old.price==pc,h=(old?old.h:[]).concat(sm?[]:[[t,pc]]);
+const sm=!!old&&old.price==pc;
+const save=()=>{if(SAV)return;if(navigator.onLine===false){err('لا يوجد اتصال بالإنترنت. لم يُحفظ شيء، أعد المحاولة عند عودة الاتصال');return}SAV=true;const bb=document.querySelector('#m .btn:not(.s)');if(bb)bb.disabled=true;
+const t=Date.now(),h=(old?old.h:[]).concat(sm?[]:[[t,pc]]);
 const doc={uid:u.id,role:u.role,cid,barcode:old?old.barcode:bc,name:nm,kind:tp,type:ty0,pack:pk,exp:ex0,price:pc,prev:old?(sm?(old.prev==null?null:old.prev):old.price):null,t,h:h.map(x=>({t:x[0],p:x[1]}))};
-FB.setDoc(FB.doc(FB.db,'items',id),doc).then(()=>{toast(old?'تم حفظ التعديلات':'تمت إضافة المادة');go('my')}).catch(x=>{console.error('addI',x);err('تعذّر الحفظ، تحقق من الاتصال أو من حالة حسابك')})}
+FB.setDoc(FB.doc(FB.db,'items',id),doc).then(()=>{SAV=false;toast(old?'تم حفظ التعديلات':'تمت إضافة المادة');go('my')}).catch(x=>{SAV=false;if(bb)bb.disabled=false;console.error('addI',x);err(/permission/.test((x&&x.code)||'')?'رفض الخادم الحفظ. تأكد أن تاريخ ووقت جهازك مضبوطان تلقائياً وأن حسابك فعّال، ثم أعد المحاولة':'تعذّر الحفظ، تحقق من الاتصال أو من حالة حسابك')})};
+const chk=async()=>{const sk=await skew();if(sk!=null&&Math.abs(sk)>CLK){err('تاريخ ووقت جهازك غير مضبوطين (الفارق نحو '+Math.round(Math.abs(sk)/60000)+' دقيقة). فعّل «ضبط التاريخ والوقت تلقائياً» من إعدادات الجهاز ثم أعد المحاولة');return}save()};
+if(old&&!sm&&(pc>old.price*1.5||pc<old.price*.5)){const pct=(pc>old.price?'+':'−')+Math.round(Math.abs(pc/old.price-1)*100)+'%';
+ask('تأكيد السعر',`<p class="mu">السعر السابق: <b>${fp(old.price)}</b></p><p class="mu">السعر الجديد: <b>${fp(pc)}</b> (${pct})</p><p class="mu">التغيّر كبير. هل هذا السعر صحيح؟</p>`,'نعم، احفظ','تعديل السعر').then(ok=>{if(ok)chk();else{const i=$('#pc');if(i){i.focus();i.select()}}})}
+else chk()}
+let SAV=false;const CLK=480000;let CKS=null;
+async function skew(){if(CKS&&Date.now()-CKS.at<600000)return CKS.v;try{const r=await fetch('manifest.json',{method:'HEAD',cache:'no-store'}),d=Date.parse(r.headers.get('date')||'');if(!isFinite(d))return null;const v=Date.now()-(d+(+r.headers.get('age')||0)*1000);CKS={at:Date.now(),v};return v}catch(x){return null}}
+function ask(title,body,okT,noT){return new Promise(res=>{if($('#am'))return res(false);const d=document.createElement('div');d.id='am';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',title);
+d.innerHTML=`<div class="rsh"><h2>${e(title)}</h2>${body}<button class="btn" type="button" id="am_y">${e(okT)}</button><button class="btn s" type="button" id="am_n">${e(noT)}</button></div>`;
+const kd=ev=>{if(ev.key=='Escape')end(false)},end=v=>{d.remove();document.removeEventListener('keydown',kd);res(v)};
+d.onclick=ev=>{if(ev.target===d)end(false)};document.addEventListener('keydown',kd);document.body.appendChild(d);
+d.querySelector('#am_y').onclick=()=>end(true);d.querySelector('#am_n').onclick=()=>end(false);setTimeout(()=>{const n=d.querySelector('#am_n');if(n)n.focus()},30)})}
 
 /* ---- دمج المواد المتشابهة (الرقابة) ---- */
 function mgL(){const g=groups(MG.r).filter(x=>hit(x.name+' '+(x.kind||'')+' '+(x.pack||''),MG.q)).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
@@ -412,7 +438,12 @@ setTimeout(()=>window.print(),80)}
 const em=p=>p+'@ain-sy.app';
 function rebuildU(){const m={};SHP.forEach(x=>m[x.id]=x);if(OWN)m[OWN.id]=OWN;D.u=Object.values(m).map(x=>Object.assign({},x,PRV[x.id]||{}));if(ADMU){D.u=D.u.filter(x=>x.id!=ADMU.id);D.u.push(ADMU)}}
 function rr(){if(!ready)return;const er=$('#er');if(er&&er.textContent.trim())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$('#m').contains(a))return;render()}
-const un={};function sub(k,r,f){if(un[k])un[k]();un[k]=FB.onSnapshot(r,f,()=>{})}
+const un={},NERR={};
+function netUpd(){const b=$('#net');if(!b)return;const ks=Object.keys(NERR).filter(k=>un[k]);let t='',bt=false;
+if(navigator.onLine===false)t='لا يوجد اتصال بالإنترنت – تُعرض آخر بيانات تم تحميلها';else if(ks.length){t='تعذّر تحديث بعض البيانات تلقائياً';bt=true}
+$('#nett').textContent=t;b.hidden=!t;b.querySelector('button').hidden=!bt}
+addEventListener('online',netUpd);addEventListener('offline',netUpd);
+function sub(k,r,f){if(un[k])un[k]();delete NERR[k];un[k]=FB.onSnapshot(r,x=>{if(NERR[k]){delete NERR[k];netUpd()}f(x)},er=>{if(!S&&/^(pv|cp|fb|own)$/.test(k))return;NERR[k]=(er&&er.code)||1;console.error('sub',k,er&&er.code);netUpd()})}
 function subShops(m){m=m===true?2:(m||0);if(SM===m&&un.sh)return;SM=m;const c=FB.collection(FB.db,'shops');sub('sh',m==2?c:m==1?FB.query(c,FB.where('status','==','approved')):FB.query(c,FB.where('status','==','approved'),FB.where('role','==','retail')),x=>{SHP=x.docs.map(d=>Object.assign({id:d.id},d.data()));rebuildU();DLc();rr()})}
 function subItems(all){const m=all?1:0;if(IM===m&&un.it)return;IM=m;const c=FB.collection(FB.db,'items');sub('it',all?c:FB.query(c,FB.where('role','==','retail')),x=>{D.i=x.docs.map(d=>{const v=d.data();v.id=d.id;v.h=(v.h||[]).map(y=>[y.t,y.p]);return v});DLc();rr()})}
 function subAdmin(){subShops(true);subItems(true);sub('pv',FB.collection(FB.db,'private'),x=>{PRV={};x.docs.forEach(d=>PRV[d.id]=d.data());rebuildU();rr()});sub('cp',FB.collection(FB.db,'complaints'),x=>{D.c=x.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);rr()});sub('fb',FB.collection(FB.db,'feedback'),x=>{D.f=x.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);rr()})}
@@ -445,10 +476,10 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 <script type="module">
 import {cfg} from './firebase-config.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,deleteUser} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,onSnapshot,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const app=initializeApp(cfg);
-window.FB={auth:getAuth(app),db:getFirestore(app),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,onSnapshot,writeBatch};
+window.FB={auth:getAuth(app),db:getFirestore(app),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,deleteUser,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,onSnapshot,writeBatch};
 dispatchEvent(new Event('fbready'));
 </script>
 </body>
