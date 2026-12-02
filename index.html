@@ -109,6 +109,19 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(200,163,93,.65);outl
 .ds{display:flex;gap:6px}.ds select{min-width:0;padding:13px 6px 13px 28px;font-size:15px;background-position:left 7px center;background-size:16px}
 #pv{display:none}
 @media print{@page{size:A4;margin:12mm}body{background:#fff!important;padding:0!important}body>*:not(#pv){display:none!important}#pv{display:block!important;color:#000;font-size:11px;direction:rtl}#pv table{width:100%;border-collapse:collapse}#pv th,#pv td{border:1px solid #999;padding:4px 6px;text-align:right}#pv th{background:#e9e2cf}#pv .ph{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;margin-bottom:8px;padding-bottom:6px}#pv img{width:56px;height:56px;object-fit:contain}}
+
+/* ---- v22: شريط مصغّر عند التمرير + عرض متوازن على الشاشات الكبيرة ---- */
+#cb{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:10px;padding:calc(6px + env(safe-area-inset-top,0px)) max(14px,calc((100% - 720px)/2 + 14px)) 6px;background:linear-gradient(165deg,#0f3027,#0a211b);border-bottom:2px solid var(--au);box-shadow:0 8px 20px -10px rgba(0,0,0,.5);transform:translateY(-110%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+#cb.on{transform:none;visibility:visible;transition:transform .2s ease}
+#cb img,#cb .lg{width:32px;height:32px;border-radius:9px;border-width:1px;box-shadow:none;font-size:16px}
+#cb b{flex:1;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cb .act{min-height:36px;padding:5px 12px}
+.hd,.sub,.sub2{padding-inline:max(18px,calc((100% - 720px)/2 + 18px))}
+main,.cr{max-width:720px;margin-inline:auto}
+nav{justify-content:center}
+nav button{max-width:190px}
+@media (prefers-reduced-motion:reduce){#cb{transition:none!important}}
+@media print{#cb{display:none!important}}
 </style>
 </head>
 <body>
@@ -121,6 +134,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(200,163,93,.65);outl
 <div class="sub row"><span>عين المستهلك – محافظة اللاذقية</span><button id="out" class="act" type="button"></button></div>
 <div class="sub2"><span id="rb"></span></div>
 </header>
+<div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
 <footer class="cr">إعداد: م. نورشان حسان معروف</footer>
 <nav id="nv"></nav>
@@ -284,7 +298,7 @@ function wl(role,hx){const l=wf(role,hx);
 return l.length?l.map(i=>{const s=D.u.find(x=>x.id==i.uid);return `<div class="card"><div class="row"><b>${e(i.name)}${i.kind?' – '+e(i.kind):''}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(i.type)} · ${e(i.pack||'')}${expT(i)}</p><p class="mu">${e(s.shop)} · ${e(s.hood||'')} · ${RL[s.role]} · ${fd(i.t)}</p>${i.barcode?`<p class="mu ltr" style="text-align:right">${e(i.barcode)}</p>`:''}<div class="row" style="justify-content:flex-start;gap:8px">${s.lat?`<a class="sm" target="_blank" rel="noopener" href="${map(s)}">موقع المحل</a>`:''}<button class="sm n" type="button" onclick="del('${e(i.id)}')">حذف</button></div></div>`}).join(''):'<div class="card empty"><p class="mu">لا توجد مواد.</p></div>'}
 function vAll(){return `<h2>كل المواد (جملة وتجزئة)</h2>${expBar('all')}<div class="chips">${[['','الكل'],['retail','تجزئة'],['wholesale','جملة']].map(c=>`<button class="${ar==c[0]?'on':''}" onclick="ar='${c[0]}';render()">${c[1]}</button>`).join('')}</div><input placeholder="اسم المادة أو الباركود أو المنشأة" value="${e(wq)}" oninput="wq=this.value.trim();$('#wr').innerHTML=wl(ar,0)"><div id="wr" style="margin-top:12px">${wl(ar,0)}</div>`}
 function render(){let u=S&&me();if(S&&(!u||u.status!='approved'))S=u=null;if(!u)GR='retail';
-{const ob=$('#out');if(u){ob.style.display='flex';ob.innerHTML=IC.out+'<span>تسجيل الخروج</span>';ob.onclick=out}else{ob.style.display='none'}}
+for(const ob of [$('#out'),$('#cbo')]){if(u){ob.style.display='flex';ob.innerHTML=IC.out+'<span>تسجيل الخروج</span>';ob.onclick=out}else{ob.style.display='none'}}
 let nav,h;
 if(!u){nav=[];if(view=='reg')h=vReg();else if(view=='cm')h=vCm();else if(view=='guide')h=vHome();else{view='home';h=vWel()}}
 else if(u.role=='admin'){nav=[['req','الطلبات'],['cl','الشكاوى'],['tr','التجار'],['all','المواد'],['pr','التقرير']];if(!['tr','pr','cl','all','fb','mg'].includes(view))view='req';h=view=='mg'?vMg():view=='all'?vAll():view=='tr'?vTr():view=='pr'?vPr():view=='cl'?vCl():view=='fb'?vFb():vReq()}
@@ -411,6 +425,7 @@ else{S=null;ADMU=null;OWN=null;PRV={};D.c=[];D.f=[];['pv','cp','fb','own'].forEa
 ready=true;render()})}
 setTimeout(()=>{if(!ready){ready=true;render();toast('تعذّر الاتصال بالخادم')}},8000);
 if(window.FB)boot();else addEventListener('fbready',boot);
+{const cb=$('#cb'),hd=document.querySelector('header');let tk=0;const upd=()=>{tk=0;const on=scrollY>hd.offsetHeight;if(cb.classList.contains('on')!==on){cb.classList.toggle('on',on);cb.setAttribute('aria-hidden',on?'false':'true')}};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd)}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 <script type="module">
