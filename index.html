@@ -16,17 +16,17 @@
 body{margin:0;font-family:'IBM Plex Sans Arabic',Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 header{background:linear-gradient(165deg,#0f3027 0%,#0a211b 55%,#06150f 100%);color:#fff;padding-top:env(safe-area-inset-top,0px);position:relative;border-bottom:0}
 header::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#8a6a2c,#e6cc8c 50%,#8a6a2c)}
-.hd{display:flex;align-items:center;gap:14px;padding:16px 18px 14px}
-.hd>div:nth-child(2){flex:1;line-height:1.55}
+.hd{display:flex;align-items:center;gap:14px;padding:11px 18px 10px}
+.hd>div:nth-child(2){flex:1;line-height:1.4}
 .hd small{display:block;font-size:12.5px;color:#a9bdb5;font-weight:500}
-.hd b{display:block;font-size:19px;font-weight:700;color:#fff;margin:1px 0 2px}
+.hd b{display:block;font-size:17.5px;font-weight:700;color:#fff;margin:1px 0 2px}
 .hd span{font-size:13px;color:#cfdcd6}
-#lg,.lg{width:64px;height:64px;border-radius:16px;object-fit:contain;background:#0b2a23;border:1.5px solid var(--au);box-shadow:0 0 0 3px rgba(200,163,93,.14),0 8px 20px -6px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:var(--au);font-size:26px;flex:none}
+#lg,.lg{width:54px;height:54px;border-radius:16px;object-fit:contain;background:#0b2a23;border:1.5px solid var(--au);box-shadow:0 0 0 3px rgba(200,163,93,.14),0 8px 20px -6px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:var(--au);font-size:26px;flex:none}
 .act{display:none;align-items:center;gap:7px;border:1px solid rgba(200,163,93,.65);background:linear-gradient(180deg,rgba(200,163,93,.2),rgba(200,163,93,.06));color:var(--au2);font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin:0;transition:transform .12s}
 .act:active{transform:scale(.97)}
 .act svg{width:17px;height:17px}
-.sub2{background:#04100c;color:#bfa76a;font-size:12.5px;font-weight:600;padding:7px 18px;border-top:1px solid rgba(255,255,255,.05)}
-.sub{background:#06130f;color:var(--au2);font-weight:600;font-size:13px;padding:10px 18px;border-top:1px solid rgba(255,255,255,.06)}
+.sub{background:#06130f;color:var(--au2);font-weight:600;font-size:13px;padding:8px 18px;border-top:1px solid rgba(255,255,255,.06)}
+.sb{display:flex;flex-direction:column;gap:1px;min-width:0}.sb #rb{color:#bfa76a;font-size:12px;font-weight:600}.sb #rb:empty{display:none}
 main{padding:18px 16px}
 .card{background:#fff;border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(10,33,27,.05),0 10px 24px -14px rgba(10,33,27,.28)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -116,7 +116,7 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(200,163,93,.65);outl
 #cb img,#cb .lg{width:32px;height:32px;border-radius:9px;border-width:1px;box-shadow:none;font-size:16px}
 #cb b{flex:1;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cb .act{min-height:34px;padding:4px 12px}
-.hd,.sub,.sub2{padding-inline:max(18px,calc((100% - 720px)/2 + 18px))}
+.hd,.sub{padding-inline:max(18px,calc((100% - 720px)/2 + 18px))}
 main,.cr{max-width:720px;margin-inline:auto}
 nav{justify-content:center}
 nav button{max-width:190px}
@@ -126,7 +126,15 @@ nav button{max-width:190px}
 #net{position:fixed;left:0;right:0;bottom:max(var(--nvh,0px),env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;background:#7a2018;color:#fff;font-size:13px;font-weight:600;padding:7px 12px;text-align:center}
 #net[hidden]{display:none}#net button[hidden]{display:none}
 @media print{#net{display:none!important}}
-@media (prefers-reduced-motion:reduce){#cb{transition:none!important}}
+.stp{display:flex;gap:6px;margin:12px 0 6px}.stp i{flex:1;height:5px;border-radius:3px;background:#e5dfcf}.stp i.on{background:var(--au)}
+.rs[hidden]{display:none}
+details.dt>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--g);font-size:15.5px;padding:12px 0;min-height:44px}
+details.dt>summary::-webkit-details-marker{display:none}
+details.dt>summary::after{content:"";width:9px;height:9px;border-inline-end:2px solid var(--au3);border-bottom:2px solid var(--au3);transform:rotate(45deg);transition:transform .15s;flex:none;margin-top:-4px}
+details.dt[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.dt.fm{margin-top:14px;border-top:1px dashed var(--bd)}
+details.dt.flat>summary{padding:0;font-size:17px}
+@media (prefers-reduced-motion:reduce){#cb{transition:none!important}details.dt>summary::after{transition:none}}
 @media print{#cb{display:none!important}}
 </style>
 </head>
@@ -137,8 +145,7 @@ nav button{max-width:190px}
 <img id="lg" src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))">
 <div><small>الجمهورية العربية السورية</small><b>وزارة الصناعة والتجارة الداخلية وحماية المستهلك</b><span>مديرية التجارة الداخلية وحماية المستهلك في اللاذقية</span></div>
 </div>
-<div class="sub row"><span>عين المستهلك – محافظة اللاذقية</span><button id="out" class="act" type="button"></button></div>
-<div class="sub2"><span id="rb"></span></div>
+<div class="sub row"><div class="sb"><span>عين المستهلك – محافظة اللاذقية</span><span id="rb"></span></div><button id="out" class="act" type="button"></button></div>
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
@@ -151,6 +158,7 @@ const $=s=>document.querySelector(s);
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null,S=null,view='home',q='',sel=null,L=null,P=30,ty='',SH=null;const PL={7:'أسبوع',30:'شهر',365:'سنة'};
 /* ---- تقسيم القوائم (عرض المزيد) + تأخير البحث ---- */
+const DTO={};const dto=k=>`${DTO[k]?'open':''} ontoggle="DTO['${k}']=this.open"`;
 const PGN=20;let PGS={},PGG={},DBT={},cf='';
 function pgl(k,a,f,sig,n){n=n||PGN;if(PGG[k]!==sig){PGG[k]=sig;PGS[k]=n}const c=PGS[k]||n,v=a.slice(0,c),r=a.length-v.length;return v.map(x=>f(x)).join('')+(r>0?`<button class="btn s pgm" type="button" onclick="pgm('${k}',${n})">عرض المزيد · المتبقي ${r}</button>`:'')}
 const PGC={ls:['#ls',()=>lst()],wr:['#wr',()=>wl(ar,0)],mgl:['#mgl',()=>mgL()],my:['#myl',()=>myL()],cl:['#cll',()=>clL()],tr:['#trl',()=>trL()],pr:['#prl',()=>prL(prRows())]};
@@ -207,7 +215,7 @@ const l=D.i.filter(i=>i.uid==s.id&&ex(i)!=2);
 return `<button class="sm" onclick="SH=null;render()">رجوع ›</button><div class="card" style="margin-top:12px"><h2>${e(s.shop)}</h2><p class="mu">${e(s.hood||'')} · ${s.role=='wholesale'?'منشأة جملة معتمدة':'منشأة تجزئة معتمدة'}${dOf(s)!=null?' · يبعد عنك '+fk(dOf(s)):''}</p><a class="sm" target="_blank" rel="noopener" href="${map(s)}">${IC.dir}موقع المحل</a></div>`+(l.length?pgl('sh',l,i=>`<div class="card"><div class="row"><b>${e(i.name)}${i.kind?' – '+e(i.kind):''}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(i.pack||'')}${expT(i)}</p></div>`,SH):'<div class="card empty"><p class="mu">لا توجد مواد.</p></div>')}
 if(sel){const g=groups().find(x=>x.k==sel);if(!g){sel=null;return vHome()}
 const l=g.l.slice().sort((a,b)=>a.price-b.price),lo=UL&&SO=='d'?l.slice().sort((a,b)=>{const da=dOf(D.u.find(x=>x.id==a.uid)),db=dOf(D.u.find(x=>x.id==b.uid));return ((da==null)-(db==null))||(da-db)}):l;
-return `<button class="sm" onclick="sel=null;render()">رجوع ›</button><h2 style="margin-top:12px">${e(g.name)}${g.kind?' – '+e(g.kind):''}</h2><p class="mu">${e(g.type||'')} · ${e(g.pack||'')}</p><div class="st"><div class="card"><span class="mu">الأدنى</span><b style="font-size:18px">${fp(l[0].price)}</b></div><div class="card"><span class="mu">الأعلى</span><b style="font-size:18px">${fp(l[l.length-1].price)}</b></div></div>${nearBox(g)}<div class="card"><h2 style="font-size:17px">تطور السعر</h2>${seg()}${chart(g.l)}</div><h2 style="font-size:17px;margin:16px 0 8px">الأسعار في المحلات</h2>${UL?`<div class="seg"><button class="${SO=='p'?'on':''}" onclick="SO='p';render()">الأرخص أولاً</button><button class="${SO=='d'?'on':''}" onclick="SO='d';render()">الأقرب أولاً</button></div>`:''}`+pgl('sg',lo,i=>{const s=D.u.find(x=>x.id==i.uid),dd=dOf(s);return `<div class="card"><div class="row"><b style="text-decoration:underline" onclick="SH='${s.id}';render()">${e(s.shop)}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(s.hood||'')}${dd!=null?' · يبعد عنك '+fk(dd):''} · آخر تحديث ${fd(i.t)}${expT(i)}</p>${s.lat?`<a class="sm" target="_blank" rel="noopener" href="${map(s)}">${IC.dir}موقع المحل</a>`:''}</div>`},sel+'|'+SO)}
+return `<button class="sm" onclick="sel=null;render()">رجوع ›</button><h2 style="margin-top:12px">${e(g.name)}${g.kind?' – '+e(g.kind):''}</h2><p class="mu">${e(g.type||'')} · ${e(g.pack||'')}</p><div class="st"><div class="card"><span class="mu">الأدنى</span><b style="font-size:18px">${fp(l[0].price)}</b></div><div class="card"><span class="mu">الأعلى</span><b style="font-size:18px">${fp(l[l.length-1].price)}</b></div></div>${nearBox(g)}<div class="card"><details class="dt flat" ${dto('ch')}><summary>تطور السعر</summary>${seg()}${chart(g.l)}</details></div><h2 style="font-size:17px;margin:16px 0 8px">الأسعار في المحلات</h2>${UL?`<div class="seg"><button class="${SO=='p'?'on':''}" onclick="SO='p';render()">الأرخص أولاً</button><button class="${SO=='d'?'on':''}" onclick="SO='d';render()">الأقرب أولاً</button></div>`:''}`+pgl('sg',lo,i=>{const s=D.u.find(x=>x.id==i.uid),dd=dOf(s);return `<div class="card"><div class="row"><b style="text-decoration:underline" onclick="SH='${s.id}';render()">${e(s.shop)}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(s.hood||'')}${dd!=null?' · يبعد عنك '+fk(dd):''} · آخر تحديث ${fd(i.t)}${expT(i)}</p>${s.lat?`<a class="sm" target="_blank" rel="noopener" href="${map(s)}">${IC.dir}موقع المحل</a>`:''}</div>`},sel+'|'+SO)}
 return `<button class="sm bk" onclick="go('home')">العودة للصفحة الرئيسية ›</button><div class="card"><h2>دليل الأسعار</h2><p class="mu">ابحث بالاسم أو اكتب رقم الباركود</p><button class="btn s" type="button" onclick="scan('sq')">${IC.cam}مسح الباركود بالكاميرا</button></div><div class="stk"><input id="sq" placeholder="اسم المادة أو الباركود…" value="${e(q)}" oninput="q=this.value.trim();deb('ls',()=>pgx('ls'))"><div class="chips">${['',...TY].map(t=>`<button class="${ty==t?'on':''}" onclick="ty='${t}';render()">${t||'الكل'}</button>`).join('')}</div></div><div id="ls">${lst()}</div><button class="btn" onclick="go('cm')">تقديم شكوى صحية<div style="font-size:13px;font-weight:400">بلاغ فوري مع رقم متابعة</div></button><div class="card" style="margin-top:14px"><h2 style="font-size:17px">تتبع بلاغ</h2><p class="mu">اكتب رقم المتابعة الذي وصلك عند إرسال البلاغ</p><input id="tn" class="ltr" placeholder="B123456" autocapitalize="characters" autocomplete="off" value="${e(TN)}"><div class="er" id="tr" style="color:var(--g)">${e(TRs)}</div><button class="btn s" type="button" onclick="trk()">تتبع البلاغ</button></div><button class="btn s" type="button" onclick="rate()">قيّم التطبيق ★</button>`}
 function vLogin(){return `<div class="card"><h2>تسجيل دخول التجار والرقابة</h2><p class="mu">الدخول مسموح للحسابات التي وافقت عليها الرقابة التموينية فقط.</p><label>رقم الهاتف المحمول</label><input id="ph" class="ltr" inputmode="tel" placeholder="09XXXXXXXX"><label>كلمة المرور</label><input id="pw" type="password"><div class="er" id="er"></div><button class="btn" onclick="doLogin()">تسجيل الدخول</button></div>`}
 async function doLogin(){const p=nd($('#ph').value),w=$('#pw').value;if(!p||!w)return err('اكتب رقم الهاتف وكلمة المرور');LG=true;
@@ -216,14 +224,22 @@ if(r=='ok'){const ro=ADMU?'admin':OWN.role;if(ro==rs){LG=false;go(ADMU?'req':'my
 await FB.signOut(FB.auth);LG=false;S=null;
 err(r=='pending'?'حسابك قيد المراجعة، لا يمكن الدخول قبل موافقة الرقابة التموينية.':r=='rejected'?'تم رفض طلب التسجيل. راجع مديرية التجارة الداخلية.':r=='suspended'?'تم تعليق هذا الحساب. راجع مديرية التجارة الداخلية.':'هذا الحساب غير مسجّل في المنظومة')}
 catch(x){LG=false;S=null;const c=x.code||'';console.error('login',c,stp,x);err(/network|unavailable|offline/.test(c)?'تعذّر الاتصال بالخادم، أعد المحاولة بعد لحظات':/api-key/.test(c)?'تعذّر الاتصال بالخادم، حاول لاحقاً':/permission/.test(c)?'غير مصرَّح لهذا الحساب بالدخول، راجع الرقابة التموينية':/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)?'رقم الهاتف أو كلمة المرور غير صحيحة':'تعذّر تسجيل الدخول، حاول مرة أخرى')}}
-function vReg(){L=null;return `<button class="sm bk" onclick="go('home')">العودة للصفحة الرئيسية ›</button><div class="card"><h2>تسجيل منشأة جديدة</h2><p class="mu">يُفعَّل الحساب بعد موافقة الرقابة التموينية.</p><label>نوع الحساب</label><select id="rl"><option value="retail">تاجر تجزئة</option><option value="wholesale">تاجر جملة</option></select><label>اسم صاحب المنشأة / المسؤول</label><input id="ow"><label>نشاط المنشأة</label><input id="ac" placeholder="مثال: مواد غذائية، منظفات"><label>اسم المنشأة</label><input id="sh"><label>الحي / العنوان</label><input id="hd"><label>رقم الهاتف المحمول</label><input id="ph" class="ltr" inputmode="tel" placeholder="09XXXXXXXX"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="pw" type="password"><label>رقم السجل التجاري (اختياري)</label><input id="rg" class="ltr" inputmode="numeric"><label>موقع المنشأة على الخريطة</label><button class="btn s" onclick="loc()">تحديد موقعي الحالي</button><p class="mu" id="lx">لم يُحدَّد الموقع بعد. افتح هذه الصفحة وأنت داخل المحل.</p><div class="er" id="er"></div><button class="btn" onclick="doReg()">إرسال طلب التسجيل</button></div>`}
+function vReg(){L=null;RST=0;return `<button class="sm bk" onclick="go('home')">العودة للصفحة الرئيسية ›</button><div class="card"><h2>تسجيل منشأة جديدة</h2><p class="mu">يُفعَّل الحساب بعد موافقة الرقابة التموينية.</p><div class="stp"><i class="on"></i><i></i><i></i></div><p class="mu" id="stl" style="font-weight:700">الخطوة 1 من 3 – بيانات المنشأة</p>
+<div class="rs" data-s="0"><label>نوع الحساب</label><select id="rl"><option value="retail">تاجر تجزئة</option><option value="wholesale">تاجر جملة</option></select><label>اسم المنشأة</label><input id="sh"><label>نشاط المنشأة</label><input id="ac" placeholder="مثال: مواد غذائية، منظفات"><label>الحي / العنوان</label><input id="hd"><label>رقم السجل التجاري (اختياري)</label><input id="rg" class="ltr" inputmode="numeric"></div>
+<div class="rs" data-s="1" hidden><label>اسم صاحب المنشأة / المسؤول</label><input id="ow"><label>رقم الهاتف المحمول</label><input id="ph" class="ltr" inputmode="tel" placeholder="09XXXXXXXX"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="pw" type="password"></div>
+<div class="rs" data-s="2" hidden><label>موقع المنشأة على الخريطة</label><button class="btn s" onclick="loc()">تحديد موقعي الحالي</button><p class="mu" id="lx">لم يُحدَّد الموقع بعد. افتح هذه الصفحة وأنت داخل المحل.</p></div>
+<div class="er" id="er"></div><div class="row" style="gap:10px;margin-top:6px"><button class="btn s" id="rpv" type="button" style="display:none;flex:1;margin:0" onclick="rstep(-1)">السابق</button><button class="btn" id="rnx" type="button" style="flex:2;margin:0" onclick="rstep(1)">التالي</button></div></div>`}
+let RST=0;
+function rsh(n){RST=n;document.querySelectorAll('.rs').forEach(x=>x.hidden=+x.dataset.s!=n);document.querySelectorAll('.stp i').forEach((x,i)=>x.className=i<=n?'on':'');const l=$('#stl');if(l)l.textContent='الخطوة '+(n+1)+' من 3 – '+['بيانات المنشأة','بيانات المسؤول والدخول','موقع المنشأة'][n];$('#rpv').style.display=n?'':'none';$('#rnx').textContent=n==2?'إرسال طلب التسجيل':'التالي';const x=$('#er');if(x)x.textContent=''}
+function rval(n){if(n==0){if(!$('#sh').value.trim())return 'اكتب اسم المنشأة'}else if(n==1){if(!$('#ow').value.trim())return 'اكتب اسم صاحب المنشأة';if(!/^09\d{8}$/.test(nd($('#ph').value)))return 'رقم الهاتف يجب أن يكون بصيغة 09XXXXXXXX';if($('#pw').value.length<6)return 'كلمة المرور قصيرة'}else if(!L)return 'حدّد موقع المنشأة أولاً';return ''}
+function rstep(d){if(d>0){const m=rval(RST);if(m)return err(m);if(RST==2)return doReg()}rsh(Math.max(0,Math.min(2,RST+d)))}
 function loc(){$('#lx').textContent='جارٍ تحديد الموقع…';if(!navigator.geolocation)return $('#lx').textContent='المتصفح لا يدعم تحديد الموقع.';
 navigator.geolocation.getCurrentPosition(p=>{L={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};$('#lx').textContent='✓ تم تحديد الموقع ('+L.lat+' ، '+L.lng+')'},()=>{$('#lx').textContent='تعذّر تحديد الموقع. اسمح للمتصفح بالوصول إلى الموقع ثم أعد المحاولة.'},{enableHighAccuracy:true,timeout:15000})}
 async function doReg(){const sh=$('#sh').value.trim(),ph=nd($('#ph').value),pw=$('#pw').value;
-if(!sh)return err('اكتب اسم المنشأة');if(!$('#ow').value.trim())return err('اكتب اسم صاحب المنشأة');
-if(!/^09\d{8}$/.test(ph))return err('رقم الهاتف يجب أن يكون بصيغة 09XXXXXXXX');
-if(pw.length<6)return err('كلمة المرور قصيرة');
-if(!L)return err('حدّد موقع المنشأة أولاً');
+if(!sh){rsh(0);return err('اكتب اسم المنشأة')}if(!$('#ow').value.trim()){rsh(1);return err('اكتب اسم صاحب المنشأة')}
+if(!/^09\d{8}$/.test(ph)){rsh(1);return err('رقم الهاتف يجب أن يكون بصيغة 09XXXXXXXX')}
+if(pw.length<6){rsh(1);return err('كلمة المرور قصيرة')}
+if(!L){rsh(2);return err('حدّد موقع المنشأة أولاً')}
 if(LG)return;LG=true;let cu=null,sent=false;
 try{let u;
 try{u=(await FB.createUserWithEmailAndPassword(FB.auth,em(ph),pw)).user}
@@ -253,7 +269,7 @@ const v=document.createElement('video');v.srcObject=st;v.setAttribute('playsinli
 const b=document.createElement('button');b.textContent='إغلاق';b.className='sm';b.style.cssText='position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:21';
 const end=()=>{st.getTracks().forEach(t=>t.stop());v.remove();b.remove()};b.onclick=end;document.body.append(v,b);await v.play();
 const d=new BarcodeDetector();const tick=async()=>{if(!v.isConnected)return;try{const r=await d.detect(v);if(r.length){const c=r[0].rawValue;end();$('#'+id).value=c;$('#'+id).dispatchEvent(new Event('input',{bubbles:true}));if(id=='sq'){q=c;const f=groups().filter(x=>x.l.some(i=>i.barcode==c));if(f.length==1){sel=f[0].k;render()}else{$('#ls').innerHTML=lst();if(!f.length)toast('لا توجد مادة بهذا الباركود')}}return}}catch(x){}setTimeout(tick,300)};tick()}
-function vAcc(){const u=me();return `<div class="card"><h2>حسابي</h2><p class="mu">${e(u.shop)} · ${RL[u.role]}</p><p class="mu">${e(u.hood||'')}</p>${u.own?`<p class="mu">المسؤول: ${e(u.own)}${u.act?' · '+e(u.act):''}</p>`:''}<p class="mu ltr" style="text-align:right">${e(u.phone)}</p>${u.reg?`<p class="mu">السجل التجاري: ${e(u.reg)}</p>`:''}<a class="btn s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${map(u)}">${IC.dir}عرض موقعي على الخريطة</a></div>${u.role!='admin'?`<div class="card"><h2 style="font-size:17px">إدخال الباركود</h2><input id="bw" class="ltr" inputmode="numeric"><button class="btn s" type="button" onclick="scan('bw')">${IC.cam}مسح الباركود بالكاميرا</button><div class="er" id="er"></div><button class="btn" onclick="bwGo()">إدخال الباركود</button></div>`:''}${u.role=='retail'?`<div class="card" style="text-align:center"><h2 style="font-size:17px">رمز QR للمحل</h2><p class="mu">ألصقه على واجهة المحل ليفتح المواطن أسعارك وموقعك</p><div id="qr" style="width:220px;margin:auto"></div></div>`:''}${u.role!='admin'?`<button class="btn s" type="button" onclick="rate()">قيّم التطبيق ★</button>`:''}`}
+function vAcc(){const u=me();return `<div class="card"><h2>حسابي</h2><p class="mu">${e(u.shop)} · ${RL[u.role]}</p><p class="mu">${e(u.hood||'')}</p>${u.own?`<p class="mu">المسؤول: ${e(u.own)}${u.act?' · '+e(u.act):''}</p>`:''}<p class="mu ltr" style="text-align:right">${e(u.phone)}</p>${u.reg?`<p class="mu">السجل التجاري: ${e(u.reg)}</p>`:''}<a class="btn s" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${map(u)}">${IC.dir}عرض موقعي على الخريطة</a></div>${u.role!='admin'?`<div class="card"><details class="dt flat" ${dto('bw')}><summary>إدخال الباركود</summary><input id="bw" class="ltr" inputmode="numeric"><button class="btn s" type="button" onclick="scan('bw')">${IC.cam}مسح الباركود بالكاميرا</button><div class="er" id="er"></div><button class="btn" onclick="bwGo()">إدخال الباركود</button></details></div>`:''}${u.role=='retail'?`<div class="card" style="text-align:center"><details class="dt flat" ${dto('qr')}><summary>رمز QR للمحل</summary><p class="mu">ألصقه على واجهة المحل ليفتح المواطن أسعارك وموقعك</p><div id="qr" style="width:220px;margin:auto"></div></details></div>`:''}${u.role!='admin'?`<button class="btn s" type="button" onclick="rate()">قيّم التطبيق ★</button>`:''}`}
 
 function vReq(){const l=D.u.filter(u=>u.status=='pending');
 return `<h2 style="margin-bottom:12px">طلبات التسجيل (${l.length})</h2>`+(l.length?l.map(u=>`<div class="card"><div class="row"><b>${e(u.shop)}</b><span class="tag">${RL[u.role]}</span></div><p class="mu">${e(u.hood||'')}</p>${u.own?`<p class="mu">المسؤول: ${e(u.own)}${u.act?' · '+e(u.act):''}</p>`:''}<p class="mu ltr" style="text-align:right">${e(u.phone)}</p>${u.reg?`<p class="mu">السجل التجاري: ${e(u.reg)}</p>`:''}<p><a class="mu" target="_blank" rel="noopener" href="${map(u)}">${IC.dir}عرض الموقع على الخريطة</a></p><div class="row"><button class="sm" onclick="dec('${u.id}','approved')">موافقة</button><button class="sm n" onclick="dec('${u.id}','rejected')">رفض</button></div></div>`).join(''):'<div class="card empty"><p class="mu">لا توجد طلبات بانتظار الموافقة.</p></div>')}
@@ -366,19 +382,19 @@ const b=JSON.parse(Object.keys(c).sort((x,y)=>c[y]-c[x])[0]),f=(id,x)=>{const el
 f('nm',b[0]);f('tp',b[1]);f('pk',b[3]);const t=$('#ty');if(t&&b[2])t.value=b[2];toast('وُجدت مادة بهذا الباركود وتعبّأت بياناتها')}
 function vAdd(){const bv=BCV;BCV='';const u=me(),o=EDI?D.i.find(i=>i.id==EDI&&i.uid==(u&&u.id)):null;if(EDI&&!o)EDI=null;const v=o||{};
 const nl=[],sn=new Set();D.i.forEach(i=>{const z=arN(i.name);if(z&&!sn.has(z)&&nl.length<400){sn.add(z);nl.push(i.name)}});
-return `<div class="card"><h2>${o?'تعديل مادة':'إضافة مادة'}</h2><label>اسم المادة</label><input id="nm" list="nml" autocomplete="off" value="${e(v.name||'')}"><datalist id="nml">${nl.map(n=>`<option value="${e(n)}">`).join('')}</datalist><label>الصنف</label><select id="ty">${TY.map(t=>`<option${v.type==t?' selected':''}>${t}</option>`).join('')}</select><label>النوع (الماركة أو المنشأ) – اختياري</label><input id="tp" placeholder="مثال: محلي، مستورد، اسم الماركة" value="${e(v.kind||'')}"><label>العبوة أو طريقة البيع – اختياري</label><input id="pk" placeholder="مثال: 1 كغ، فرط بالميزان، شوال 50 كغ" value="${e(v.pack||'')}"><label>الباركود (اختياري)${o?' – لا يمكن تغييره':''}</label><input id="bc" class="ltr" inputmode="numeric" value="${e(o?o.barcode:bv)}"${o?' readonly':''} oninput="bcFill(this.value)">${o?'':`<button class="btn s" type="button" onclick="scan('bc')">${IC.cam}مسح الباركود بالكاميرا</button>`}<label>تاريخ انتهاء الصلاحية (مطلوب إن كان للمادة باركود)</label>${dsel(v.exp)}<label>السعر (ل.س)</label><input id="pc" class="ltr" inputmode="numeric" value="${o?e(o.price):''}"><div class="er" id="er"></div><button class="btn" onclick="addI()">${o?'حفظ التعديلات':'حفظ المادة'}</button>${o?`<button class="btn s" type="button" onclick="go('my')">إلغاء</button>`:''}</div>`}
-function addI(){const u=me(),o=EDI?D.i.find(i=>i.id==EDI&&i.uid==u.id):null;
+return `<div class="card"><h2>${o?'تعديل مادة':'إضافة مادة'}</h2><label>اسم المادة</label><input id="nm" list="nml" autocomplete="off" value="${e(v.name||'')}"><datalist id="nml">${nl.map(n=>`<option value="${e(n)}">`).join('')}</datalist><label>الصنف</label><select id="ty">${TY.map(t=>`<option${v.type==t?' selected':''}>${t}</option>`).join('')}</select><label>النوع (الماركة أو المنشأ) – اختياري</label><input id="tp" placeholder="مثال: محلي، مستورد، اسم الماركة" value="${e(v.kind||'')}"><label>العبوة أو طريقة البيع – اختياري</label><input id="pk" placeholder="مثال: 1 كغ، فرط بالميزان، شوال 50 كغ" value="${e(v.pack||'')}"><label>السعر (ل.س)</label><input id="pc" class="ltr" inputmode="numeric" value="${o?e(o.price):''}"><details class="dt fm" id="dt"${(v.barcode||v.exp||bv)?' open':''}><summary>الباركود وتاريخ الانتهاء (للمواد المعبأة)</summary><label>الباركود (اختياري)${o?' – لا يمكن تغييره':''}</label><input id="bc" class="ltr" inputmode="numeric" value="${e(o?o.barcode:bv)}"${o?' readonly':''} oninput="bcFill(this.value)">${o?'':`<button class="btn s" type="button" onclick="scan('bc')">${IC.cam}مسح الباركود بالكاميرا</button>`}<label>تاريخ انتهاء الصلاحية (مطلوب إن كان للمادة باركود)</label>${dsel(v.exp)}</details><div class="er" id="er"></div><button class="btn" onclick="addI()">${o?'حفظ التعديلات':'حفظ المادة'}</button>${o?`<button class="btn s" type="button" onclick="go('my')">إلغاء</button>`:''}</div>`}
+function addI(){const opD=x=>{const d=$('#dt');if(d)d.open=true;return x};const u=me(),o=EDI?D.i.find(i=>i.id==EDI&&i.uid==u.id):null;
 const nm=$('#nm').value.trim(),tp=$('#tp').value.trim(),pk=$('#pk').value.trim(),ty0=$('#ty').value;
 const bc=o?o.barcode:dg($('#bc').value).trim();
 if(!nm)return err('اكتب اسم المادة');
-if(!o&&bc&&!/^[A-Za-z0-9_-]{6,40}$/.test(bc))return err('الباركود غير صالح: 6 خانات على الأقل (أرقام أو أحرف إنكليزية)، أو اتركه فارغاً');
+if(!o&&bc&&!/^[A-Za-z0-9_-]{6,40}$/.test(bc))return opD(err('الباركود غير صالح: 6 خانات على الأقل (أرقام أو أحرف إنكليزية)، أو اتركه فارغاً'));
 const pc=Number(nd($('#pc').value).replace(/[,٬]/g,''));if(!(pc>0))return err('اكتب السعر بشكل صحيح');
 const ed=+$('#exd').value,em0=+$('#exm').value,ey=+$('#exy').value;let ex0='';
-if(ed||em0||ey){if(!ed||!em0||!ey)return err('اختر تاريخ انتهاء الصلاحية كاملاً: اليوم والشهر والسنة');
-const dt=new Date(ey,em0-1,ed);if(dt.getFullYear()!=ey||dt.getMonth()!=em0-1||dt.getDate()!=ed)return err('تاريخ الصلاحية غير صحيح (هذا اليوم غير موجود في الشهر المختار)');
+if(ed||em0||ey){if(!ed||!em0||!ey)return opD(err('اختر تاريخ انتهاء الصلاحية كاملاً: اليوم والشهر والسنة'));
+const dt=new Date(ey,em0-1,ed);if(dt.getFullYear()!=ey||dt.getMonth()!=em0-1||dt.getDate()!=ed)return opD(err('تاريخ الصلاحية غير صحيح (هذا اليوم غير موجود في الشهر المختار)'));
 ex0=ey+'-'+String(em0).padStart(2,'0')+'-'+String(ed).padStart(2,'0');
-if(Date.parse(ex0)<Date.now()-864e5)return err('هذه المادة منتهية الصلاحية ولا يمكن إدراجها')}
-else if(bc)return err('اختر تاريخ انتهاء الصلاحية: اليوم والشهر والسنة');
+if(Date.parse(ex0)<Date.now()-864e5)return opD(err('هذه المادة منتهية الصلاحية ولا يمكن إدراجها'))}
+else if(bc)return opD(err('اختر تاريخ انتهاء الصلاحية: اليوم والشهر والسنة'));
 const probe={barcode:bc,name:nm,kind:tp,pack:pk},old=o||D.i.find(i=>i.uid==u.id&&gk(i)==gk(probe));
 if(!old&&D.i.filter(i=>i.uid==u.id).length>=1000)return err('بلغت الحد الأقصى 1000 مادة');
 const cid=old?old.cid:(bc||'n'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')),id=old?old.id:u.id+'_'+cid;
@@ -437,7 +453,7 @@ setTimeout(()=>window.print(),80)}
 
 const em=p=>p+'@ain-sy.app';
 function rebuildU(){const m={};SHP.forEach(x=>m[x.id]=x);if(OWN)m[OWN.id]=OWN;D.u=Object.values(m).map(x=>Object.assign({},x,PRV[x.id]||{}));if(ADMU){D.u=D.u.filter(x=>x.id!=ADMU.id);D.u.push(ADMU)}}
-function rr(){if(!ready)return;const er=$('#er');if(er&&er.textContent.trim())return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$('#m').contains(a))return;render()}
+function rr(){if(!ready)return;const er=$('#er');if(er&&er.textContent.trim())return;if(/^(add|reg|cm)$/.test(view))return;if(view=='home'&&(($('#ph')&&$('#ph').value)||($('#pw')&&$('#pw').value)))return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$('#m').contains(a))return;render()}
 const un={},NERR={};
 function netUpd(){const b=$('#net');if(!b)return;const ks=Object.keys(NERR).filter(k=>un[k]);let t='',bt=false;
 if(navigator.onLine===false)t='لا يوجد اتصال بالإنترنت – تُعرض آخر بيانات تم تحميلها';else if(ks.length){t='تعذّر تحديث بعض البيانات تلقائياً';bt=true}
