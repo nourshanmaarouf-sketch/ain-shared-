@@ -30,7 +30,12 @@ service cloud.firestore {
                     && request.resource.data.status == 'pending'
                     && request.resource.data.role in ['retail', 'wholesale']
                     && txt(request.resource.data.shop, 100)
-                    && request.resource.data.keys().hasOnly(['role', 'shop', 'hood', 'lat', 'lng', 'status', 'created']);
+                    && request.resource.data.keys().hasOnly(['role', 'shop', 'hood', 'lat', 'lng', 'status', 'created'])
+                    && request.resource.data.keys().hasAll(['role', 'shop', 'hood', 'lat', 'lng', 'status', 'created'])
+                    && opt(request.resource.data.hood, 100)
+                    && request.resource.data.lat is number && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+                    && request.resource.data.lng is number && request.resource.data.lng >= -180 && request.resource.data.lng <= 180
+                    && request.resource.data.created is number;
       allow update: if isAdmin()
                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
                     && request.resource.data.status in ['approved', 'rejected', 'suspended'];
@@ -40,7 +45,12 @@ service cloud.firestore {
     match /private/{id} {
       allow read: if (signed() && request.auth.uid == id) || isAdmin();
       allow create: if signed() && request.auth.uid == id
-                    && request.resource.data.keys().hasOnly(['phone', 'own', 'act', 'reg']);
+                    && request.resource.data.keys().hasOnly(['phone', 'own', 'act', 'reg'])
+                    && request.resource.data.keys().hasAll(['phone', 'own', 'act', 'reg'])
+                    && request.resource.data.phone is string && request.resource.data.phone.matches('09[0-9]{8}')
+                    && txt(request.resource.data.own, 100)
+                    && opt(request.resource.data.act, 150)
+                    && opt(request.resource.data.reg, 50);
       allow update, delete: if false;
     }
 
@@ -106,6 +116,8 @@ service cloud.firestore {
 
     match /complaints/{id} {
       allow create: if request.resource.data.keys().hasOnly(['id', 't', 'sh', 'd', 's', 'at'])
+                    && request.resource.data.keys().hasAll(['id', 't', 'sh', 'd', 's', 'at'])
+                    && request.resource.data.at is number
                     && request.resource.data.id == id
                     && request.resource.data.s == 'new'
                     && txt(request.resource.data.t, 60)
@@ -121,11 +133,28 @@ service cloud.firestore {
     match /tracking/{id} {
       allow get: if true;
       allow list: if false;
-      allow create: if request.resource.data.keys().hasOnly(['s']) && request.resource.data.s == 'new';
+      // لا يُنشأ رقم تتبّع إلا مع البلاغ نفسه في العملية ذاتها (يمنع «حجز» أرقام التتبع مسبقاً).
+      allow create: if request.resource.data.keys().hasOnly(['s']) && request.resource.data.s == 'new'
+                    && existsAfter(/databases/$(database)/documents/complaints/$(id))
+                    && getAfter(/databases/$(database)/documents/complaints/$(id)).data.s == 'new';
       allow update: if isAdmin()
                     && request.resource.data.keys().hasOnly(['s'])
                     && request.resource.data.s in ['new', 'done', 'rej'];
       allow delete: if false;
+    }
+
+    // سجل العمليات الرقابية: الرقابة تضيف وتقرأ فقط، لا تعديل ولا حذف. الوقت = وقت الخادم.
+    match /audit/{id} {
+      allow create: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['a', 'g', 'v', 'by', 'at'])
+                    && request.resource.data.keys().hasAll(['a', 'g', 'v', 'by', 'at'])
+                    && request.resource.data.a in ['shop', 'item.del', 'alias.add', 'alias.del', 'cmp']
+                    && txt(request.resource.data.g, 200)
+                    && opt(request.resource.data.v, 150)
+                    && request.resource.data.by == request.auth.uid
+                    && request.resource.data.at == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
     }
 
     // تقييم التطبيق: تقييم واحد لكل حساب أو جهاز (الإنشاء فقط، لا تعديل).
