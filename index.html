@@ -300,7 +300,7 @@ main .sm.bk:active{background:rgba(10,33,27,.06)}
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 32 · 2026-12-05</span></footer>
+<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 33 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -330,7 +330,7 @@ const o=(arr,sel,ph)=>`<option value="">${ph}</option>`+arr.map(x=>`<option valu
 return `<div class="ds"><select id="exd" aria-label="اليوم" style="flex:.85">${o(Array.from({length:31},(_,i)=>[i+1,i+1]),d,'اليوم')}</select><select id="exm" aria-label="الشهر" style="flex:2.5">${o(MN.map((n,i)=>[i+1,n]),mo,'الشهر')}</select><select id="exy" aria-label="السنة" style="flex:1.3">${o(ys.map(k=>[k,k]),y,'السنة')}</select></div>`};
 const fp=n=>Number(n).toLocaleString('en-US')+' ل.س';
 const map=u=>'https://www.google.com/maps/dir/?api=1&destination='+u.lat+','+u.lng;
-const arr=i=>i.prev==null||i.price==i.prev?'<span class="eq">▬</span>':i.price>i.prev?'<span class="up">▲</span>':'<span class="dn">▼</span>';
+const arr=i=>i.prev==null||i.price==i.prev?'':i.price>i.prev?'<span class="up">▲</span>':'<span class="dn">▼</span>';
 function toast(t){const d=document.createElement('div');d.id='tt';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function err(t){const x=$('#er');if(x)x.textContent=t;return false}
 
@@ -394,6 +394,7 @@ function vReg(){L=null;RST=0;return `<button class="sm bk" onclick="go('home')">
 const HOODS=[['أحياء مدينة اللاذقية',['الأمريكان','الأزهري','الرمل الشمالي','الرمل الجنوبي','الزراعة','الصليبة','الطابيات','الشيخ ضاهر','العوينة','القلعة','المشروع الرابع','المشروع السابع','سكنتوري','مار تقلا','الكورنيش الغربي','الجامعة','بستان الباشا','الدعتور','قنينص','بسنادا']],['مدن وبلدات وقرى المحافظة',['جبلة','القرداحة','الحفة','كسب','سلمى','رأس البسيط','البسيط','برج إسلام','بيت ياشوط','عين البيضا','الشاطئ الأزرق','الصنوبر']]];
 const hk=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,'').toLowerCase();
 const hArea=h=>String(h||'').split(' – ')[0].trim();
+const hCanon=a=>{if(!a)return a;const k=hk(a),f=HOODS.flatMap(g=>g[1]).find(x=>hk(x)==k);return f||a.replace(/\s+/g,' ')};
 function hoodExtra(){const b=new Set(HOODS.flatMap(g=>g[1]).map(hk)),m=new Map();(D&&D.u||[]).forEach(u=>{if(u.role=='admin'||u.status!='approved')return;const a=hArea(u.hood),k=hk(a);if(a&&!b.has(k)&&!m.has(k))m.set(k,a)});return[...m.values()].sort((x,y)=>x.localeCompare(y,'ar'))}
 function hoodOpts(){const o=g=>g.map(x=>`<option value="${e(x)}">${e(x)}</option>`).join('');const ex=hoodExtra();return '<option value="">اختر الحي أو القرية…</option>'+HOODS.map(g=>`<optgroup label="${g[0]}">${o(g[1])}</optgroup>`).join('')+(ex.length?`<optgroup label="أُضيفت من المنشآت المسجّلة">${o(ex)}</optgroup>`:'')+'<option value="__o">أخرى (إضافة يدوية)…</option>'}
 function hoodSel(){const m=$('#hs').value=='__o',i=$('#ho');i.style.display=m?'':'none';if(m)i.focus()}
@@ -529,7 +530,7 @@ gs.forEach(g=>{const pc=[],bs=[],ns=[];g.l.forEach(i=>{let b=null;for(const p of
 if(!pc.length)return;const ch=dsMed(pc);if(Math.abs(ch)<0.05)fl++;else if(ch>0)up++;else dn++;mv.push({g,ch,n:pc.length,b:dsAvg(bs),p:dsAvg(ns)})});
 r.up=up;r.dn=dn;r.fl=fl;r.base=mv.length;r.ng=gs.length;
 r.top=mv.filter(x=>x.ch>=0.05).sort((a,b)=>b.ch-a.ch).slice(0,5);r.bot=mv.filter(x=>x.ch<=-0.05).sort((a,b)=>a.ch-b.ch).slice(0,5);
-const hd={};ap.forEach(u=>{const h=hArea(u.hood)||'غير محدد';hd[h]=(hd[h]||0)+1});r.hoods=Object.entries(hd).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,6);
+const hd={};ap.forEach(u=>{const h=hCanon(hArea(u.hood))||'غير محدد';hd[h]=(hd[h]||0)+1});r.hoods=Object.entries(hd).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,6);
 return r}
 function dsGet(){const now=Date.now(),mi=Math.floor(now/60000),k=[D.u,D.i,D.c,D.f,D.a],m=DSM;
 if(m.k&&m.p==DSP&&m.r==DSR&&m.m==mi&&k.every((x,j)=>x===m.k[j]))return m.v;
@@ -670,7 +671,7 @@ function susp(){const l=D.u.filter(u=>u.role!='admin'&&u.status=='suspended');if
 return '<h2 style="margin:18px 0 10px;font-size:17px">حسابات معلّقة</h2>'+l.map(u=>`<div class="card"><div class="row"><b>${e(u.shop)}</b><span class="tag">${RL[u.role]}</span></div><p class="mu">${e(u.hood||'')}</p><button class="sm" onclick="dec('${u.id}','approved')">إعادة التفعيل</button></div>`).join('')}
 
 /* ---- التصدير: Excel و PDF (طباعة) ---- */
-function expBar(k){return `<div class="row" style="gap:8px;margin:8px 0 12px;justify-content:flex-start;flex-wrap:wrap"><button class="sm" type="button" onclick="expX('${k}')">تصدير Excel</button><button class="sm" type="button" onclick="expP('${k}')">حفظ PDF / طباعة</button>${k=='all'?'<button class="sm" type="button" onclick="go(\'mg\')">دمج المواد المتشابهة</button>':''}</div>`}
+function expBar(k){return `<div class="row" style="gap:8px;margin:8px 0 ${k=='all'?'8':'12'}px"><button class="sm" type="button" style="flex:1;margin:0" onclick="expX('${k}')">تصدير Excel</button><button class="sm" type="button" style="flex:1;margin:0" onclick="expP('${k}')">حفظ PDF / طباعة</button></div>${k=='all'?'<button class="sm" type="button" style="width:100%;margin:0 0 12px" onclick="go(\'mg\')">دمج المواد المتشابهة</button>':''}`}
 function expData(k){const dt=fd(Date.now()).replace(/\//g,'-');
 if(k=='pr'){const g=prRows(),tt=pw=='retail'?'تجزئة':'جملة';
 return{file:'تقرير-الأسعار-'+tt+'-'+PL[P]+'-'+dt,title:'تقرير الأسعار – '+tt+' – خلال '+PL[P],head:['المادة','العبوة','عدد المنشآت','الأدنى','الأعلى','المتوسط','التغير %'],rows:g.map(o=>[o.x.name+(o.x.kind?' – '+o.x.kind:''),o.x.pack||'',o.x.l.length,o.mn,o.mx,Math.round(o.av),+o.c.toFixed(1)])}}
