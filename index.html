@@ -191,6 +191,35 @@ div.dsx i{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0;op
 @keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #m.en{animation:vin .22s ease-out}
 @media (prefers-reduced-motion:reduce){#m.en{animation:none}}
+
+/* ---- v27: تدقيق الطباعة والمسافات والهيدر ---- */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:15px;overflow-wrap:break-word}
+.hd{gap:12px;padding:9px 18px 8px}
+#lg,.lg{width:48px;height:48px;border-radius:14px}
+.hd small{font-size:11.5px;letter-spacing:.1px}
+.hd b{font-size:16px;line-height:1.4;margin:0 0 1px;text-wrap:balance}
+.hd span{font-size:12.5px;line-height:1.45}
+.sub{padding-block:7px;font-size:12.5px}
+.sb #rb{font-size:11.5px}
+h2{font-size:19px;line-height:1.4;text-wrap:balance;margin-bottom:6px}
+.card h3{font-size:16.5px;line-height:1.4}
+.card{border-radius:16px;padding:16px;margin-bottom:12px}
+label{font-size:13.5px;margin:13px 0 6px}
+.mu{font-size:13.5px;line-height:1.65}
+.pr,.st b,.dsn,.dsc,.tag,.stars{font-variant-numeric:tabular-nums}
+.tag{font-size:11.5px;padding:2px 10px;line-height:1.7}
+.btn{font-size:15.5px;padding:14px;border-radius:13px}
+.sm{font-size:13.5px}
+input,select,textarea{font-size:15px;padding:12px 14px;border-radius:11px}
+input.ltr::placeholder,.ltr::placeholder{direction:rtl;text-align:right}
+input[type=tel],input[type=number],input.ltr{font-variant-numeric:tabular-nums}
+main{padding:16px 16px}
+.st{gap:10px;margin-bottom:12px}
+.st .card{padding:18px 12px 16px}
+nav button span{font-size:12px}
+.cr{font-size:12.5px;line-height:1.7}
+@media (min-width:600px){.card{padding:20px}h2{font-size:21px}.hd b{font-size:18px}#lg,.lg{width:54px;height:54px}}
+@media (max-width:359px){.hd b{font-size:15px}nav button span{font-size:11px}.st b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -204,7 +233,7 @@ div.dsx i{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0;op
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr"><button id="thb" class="thb" type="button" onclick="thNext()"></button><br>إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 26 · 2026-12-05</span></footer>
+<footer class="cr"><button id="thb" class="thb" type="button" onclick="thNext()"></button><br>إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 27 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -365,7 +394,7 @@ function prL(g){return (g.length?pgl('pr',g,o=>`<div class=\"card\"><div class=\
 const CT=['نظافة وصحة','مادة منتهية الصلاحية','سعر مخالف','أخرى'];let ct=CT[0];let rs='retail';
 const IC={"retail": "<svg viewBox=\"0 0 24 24\" fill=\"url(#gg)\" fill-rule=\"evenodd\"><path d=\"M4.2 3.5h15.6l2 5.4a3.2 3.2 0 0 1-5.8 1.9 3.2 3.2 0 0 1-4 0 3.2 3.2 0 0 1-4 0 3.2 3.2 0 0 1-5.8-1.9zM4.8 12.6a4.7 4.7 0 0 0 2.2-.8 4.7 4.7 0 0 0 5 .1 4.7 4.7 0 0 0 5-.1 4.7 4.7 0 0 0 2.2.8v7.9H4.8zM10 20.5v-5.2h4v5.2z\"/></svg>", "citizen": "<svg viewBox=\"0 0 24 24\" fill=\"url(#gg)\" fill-rule=\"evenodd\"><path d=\"M12 3.4a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8zM6.4 20.6c0-3.9 2.4-6.2 5.6-6.2s5.6 2.3 5.6 6.2zM5 7.2a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8zM1.6 19c0-2.9 1.7-4.7 3.9-4.7.7 0 1.3.1 1.8.4-1 1.1-1.6 2.6-1.7 4.3zM19 7.2a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8zM22.4 19c0-2.9-1.7-4.7-3.9-4.7-.7 0-1.3.1-1.8.4 1 1.1 1.6 2.6 1.7 4.3z\"/></svg>", "admin": "<svg viewBox=\"0 0 24 24\" fill=\"url(#gg)\" fill-rule=\"evenodd\"><path d=\"M12 2.6l8.2 3.3v5.8c0 4.8-3.4 8.7-8.2 10.1-4.8-1.4-8.2-5.3-8.2-10.1V5.9zM8.2 12.2l1.3-1.3 1.9 1.9 3.9-3.9 1.3 1.3-5.2 5.2z\"/></svg>", "wholesale": "<svg viewBox=\"0 0 24 24\" fill=\"url(#gg)\" fill-rule=\"evenodd\"><path d=\"M2.5 9.4 12 3.2l9.5 6.2v11.3h-19zM7.8 20.7v-8h8.4v8zM8.5 15.1h7v1.1h-7zM8.5 17.8h7v1.1h-7z\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4\"/><path d=\"M16 8l4 4-4 4\"/><path d=\"M20 12H9\"/></svg>", "dir": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z\"/></g><g stroke=\"url(#gd)\"><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></g></svg>", "cam": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/></g><g stroke=\"url(#gd)\"><circle cx=\"12\" cy=\"13\" r=\"3.4\"/></g></svg>", "in": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3\"/><path d=\"M10 8l4 4-4 4\"/><path d=\"M14 12H4\"/></svg>"};
 function vWel(){const C=[['retail',IC.retail,'تاجر تجزئة','لوائح الأسعار اليومية'],['citizen',IC.citizen,'خدمة المواطن','دليل الأسعار وتقديم الشكاوى'],['admin',IC.admin,'الرقابة التموينية','الضبوط والمطابقة الميدانية'],['wholesale',IC.wholesale,'مورد / تاجر جملة','فواتير وتدفق التوريد']];
-return `<div class="st">${C.map(c=>`<div class="card ${rs==c[0]?'sel':''}" onclick="pick('${c[0]}')"><div class="ic">${c[1]}</div><b style="font-size:17px">${c[2]}</b><div class="mu">${c[3]}</div></div>`).join('')}</div><div class="card"><label>رقم الهاتف المحمول</label><input id="ph" class="ltr" inputmode="tel" placeholder="مثال: 09XXXXXXXX"><label>كلمة المرور / الرمز السري</label><input id="pw" type="password"><div class="er" id="er"></div><button class="btn" onclick="doLogin()">تسجيل الدخول إلى المنظومة</button><p class="mu" style="text-align:center">أو خيارات الوصول السريع</p><button class="btn s" onclick="go('reg')">تسجيل منشأة جديدة</button></div><div class="card row"><b>غرفة العمليات المركزية والدعم الفني</b><a class="sm" href="tel:119">119 ${IC.phone}</a></div>`}
+return `<div class="st">${C.map(c=>`<div class="card ${rs==c[0]?'sel':''}" onclick="pick('${c[0]}')"><div class="ic">${c[1]}</div><b style="font-size:17px">${c[2]}</b><div class="mu">${c[3]}</div></div>`).join('')}</div><div class="card"><label>رقم الهاتف المحمول</label><input id="ph" class="ltr" inputmode="tel" placeholder="⁧مثال: ⁦09XXXXXXXX⁩⁩"><label>كلمة المرور / الرمز السري</label><input id="pw" type="password"><div class="er" id="er"></div><button class="btn" onclick="doLogin()">تسجيل الدخول إلى المنظومة</button><p class="mu" style="text-align:center">أو خيارات الوصول السريع</p><button class="btn s" onclick="go('reg')">تسجيل منشأة جديدة</button></div><div class="card row"><b>غرفة العمليات المركزية والدعم الفني</b><a class="sm" href="tel:119">119 ${IC.phone}</a></div>`}
 function pick(r){if(r=='citizen')return go('guide');rs=r;render()}
 function vCm(){return `<button class="sm bk" onclick="go('guide')">رجوع ›</button><div class="card"><h2>تقديم بلاغ</h2><p class="mu">يُسجَّل البلاغ فوراً ويُحال إلى دائرة الرقابة.</p></div><div class="card"><h2 style="font-size:17px">نوع البلاغ</h2><div class="seg" style="flex-wrap:wrap">${CT.map(t=>`<button class="${t==ct?'on':''}" onclick="ct='${t}';render()">${t}</button>`).join('')}</div><label>اسم المنشأة والحي</label><input id="cs" maxlength="150" placeholder="مثال: ماركت السلام - شارع بغداد"><label>وصف المخالفة</label><textarea id="cd" maxlength="2000" placeholder="اكتب ما شاهدته..."></textarea><p class="mu">هويتك مخفية عن المنشأة ولا تظهر إلا للمديرية.</p><div class="er" id="er"></div><button class="btn" onclick="doCm()">إرسال البلاغ</button><button class="btn s" onclick="go('guide')">إلغاء</button></div>`}
 function doCm(){const s=$('#cs').value.trim(),d=$('#cd').value.trim();if(!s)return err('اكتب اسم المنشأة');if(d.length<5)return err('اكتب وصف المخالفة');const n='B'+Date.now().toString(36).toUpperCase()+Array.from(crypto.getRandomValues(new Uint8Array(3)),b=>(b%36).toString(36)).join('').toUpperCase();const bt=FB.writeBatch(FB.db);bt.set(FB.doc(FB.db,'complaints',n),{id:n,t:ct,sh:s,d,s:'new',at:Date.now()});bt.set(FB.doc(FB.db,'tracking',n),{s:'new'});
