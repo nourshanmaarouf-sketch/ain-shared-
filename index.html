@@ -224,7 +224,7 @@ nav button span{font-size:12px}
 /* ---- v28: الصفحة الرئيسية تملأ الشاشة + زر دخول/خروج موحّد + أيقونات موحّدة ---- */
 .act svg{width:17px;height:17px}
 .sa{display:flex;align-items:center;gap:8px}
-#out,#cbo{min-width:128px;justify-content:center}
+#out,#cbo{min-width:96px;justify-content:center}
 .tb{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(200,163,93,.65);background:linear-gradient(180deg,rgba(200,163,93,.2),rgba(200,163,93,.06));color:var(--au2);font:inherit;margin:0;flex:none;transition:transform .12s}
 .tb:active{transform:scale(.94)}.tb svg{width:19px;height:19px}
 .ic{color:#f4e9c8}.ic svg{filter:none}
@@ -294,7 +294,7 @@ main .sm.bk:active{background:rgba(10,33,27,.06)}
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 29 · 2026-12-05</span></footer>
+<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 30 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -563,7 +563,7 @@ function wl(role,hx){const l=wf(role,hx);
 return l.length?pgl('wr',l,i=>{const s=U(i.uid);return `<div class="card"><div class="row"><b>${e(i.name)}${i.kind?' – '+e(i.kind):''}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(i.type)} · ${e(i.pack||'')}${expT(i)}</p><p class="mu">${e(s.shop)} · ${e(s.hood||'')} · ${RL[s.role]} · ${fd(i.t)}</p>${i.barcode?`<p class="mu ltr" style="text-align:right">${e(i.barcode)}</p>`:''}<div class="row" style="justify-content:flex-start;gap:8px">${s.lat?`<a class="sm" target="_blank" rel="noopener" href="${map(s)}">موقع المحل</a>`:''}<button class="sm n" type="button" onclick="del('${e(i.id)}')">حذف</button></div></div>`},(role||'')+'|'+wq+'|'+(hx?1:0)):'<div class="card empty"><p class="mu">لا توجد مواد.</p></div>'}
 function vAll(){return `<h2>كل المواد (جملة وتجزئة)</h2>${expBar('all')}<div class="chips">${[['','الكل'],['retail','تجزئة'],['wholesale','جملة']].map(c=>`<button class="${ar==c[0]?'on':''}" onclick="ar='${c[0]}';render()">${c[1]}</button>`).join('')}</div><input placeholder="اسم المادة أو الباركود أو المنشأة" value="${e(wq)}" oninput="wq=this.value.trim();deb('wr',()=>pgx('wr'))"><div id="wr" style="margin-top:12px">${wl(ar,0)}</div>`}
 function render(){let u=S&&me();if(S&&(!u||u.status!='approved'))S=u=null;if(!u)GR='retail';
-for(const ob of [$('#out'),$('#cbo')]){if(u){ob.style.display='flex';ob.innerHTML=IC.out+'<span>تسجيل الخروج</span>';ob.onclick=out;ob.setAttribute('aria-label','تسجيل الخروج')}else if(view=='guide'||view=='cm'||view=='gc'){ob.style.display='flex';ob.innerHTML=IC.out+'<span>تسجيل الخروج</span>';ob.onclick=goLogin;ob.setAttribute('aria-label','تسجيل الخروج')}else if(view!='home'){ob.style.display='flex';ob.innerHTML=IC.in+'<span>تسجيل الدخول</span>';ob.onclick=goLogin;ob.setAttribute('aria-label','تسجيل الدخول')}else{ob.style.display='none'}}
+for(const ob of [$('#out'),$('#cbo')]){if(u){ob.style.display='flex';ob.innerHTML=IC.out+'<span>خروج</span>';ob.onclick=out;ob.setAttribute('aria-label','تسجيل الخروج')}else if(view=='guide'||view=='cm'||view=='gc'){ob.style.display='flex';ob.innerHTML=IC.out+'<span>خروج</span>';ob.onclick=goLogin;ob.setAttribute('aria-label','تسجيل الخروج')}else if(view!='home'){ob.style.display='flex';ob.innerHTML=IC.in+'<span>دخول</span>';ob.onclick=goLogin;ob.setAttribute('aria-label','تسجيل الدخول')}else{ob.style.display='none'}}
 let nav,h;
 if(!u){nav=[];if(view=='reg')h=vReg();else if(view=='cm')h=vCm();else if(view=='guide')h=vHome();else if(view=='gc')h=vGc();else{view='home';h=vWel()}
 if(['guide','gc','cm'].includes(view))nav=[['guide','الأسعار'],['gc','البلاغات']]}
