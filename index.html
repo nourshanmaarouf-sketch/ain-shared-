@@ -7,6 +7,7 @@
 <title>عين المستهلك</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a211b">
+<script>(function(){try{var t=localStorage.getItem("ain-th");if(t!="dark"&&t!="light")t="auto";var d=t=="dark"||(t=="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.th=d?"dark":"light";document.documentElement.dataset.thp=t}catch(e){}})()</script>
 <link rel="icon" type="image/png" href="emblem.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -152,6 +153,44 @@ div.dsx i{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0;op
 .dsu{font-size:14px;margin:14px 0 4px;color:var(--mu)}
 .dsm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.dsm:last-of-type{border-bottom:0}
 .dsc{font-weight:800;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:20px;white-space:nowrap}.dsc.up{background:#fbe6e3;color:var(--no)}.dsc.dn{background:#e1f3ea;color:var(--ok)}
+
+/* ---- v26: وضع داكن + حركة انتقال ---- */
+:root[data-th="dark"]{--bg:#0b1411;--tx:#e7eee9;--mu:#9fb0a8;--bd:#263a33;--g:#e7efe9;--au3:#d9b45f;--ok:#4fc08a;--no:#ff8a80;color-scheme:dark}
+[data-th="dark"] .card,[data-th="dark"] .dsk{background:#12201b}
+[data-th="dark"] .dsk.hot{background:linear-gradient(180deg,#1e2a1c,#12201b)}
+[data-th="dark"] h2,[data-th="dark"] .card h3{color:#f1f6f2}
+[data-th="dark"] label{color:#cfdcd6}
+[data-th="dark"] input,[data-th="dark"] select,[data-th="dark"] textarea{background:#0e1a16;color:var(--tx)}
+[data-th="dark"] input:focus,[data-th="dark"] select:focus,[data-th="dark"] textarea:focus{background:#122320}
+[data-th="dark"] input::placeholder,[data-th="dark"] textarea::placeholder{color:#7d908a}
+[data-th="dark"] .btn.s,[data-th="dark"] .chips button,[data-th="dark"] .seg button{background:#12201b;color:var(--tx);border-color:var(--bd)}
+[data-th="dark"] .btn.s{color:#e7efe9}
+[data-th="dark"] .chips .on,[data-th="dark"] .seg .on{background:linear-gradient(180deg,#1d5042,#123428);color:var(--au2);border-color:var(--au3)}
+[data-th="dark"] .sm.n{background:#12201b;color:#ff8a80;border-color:#6b2f2a}
+[data-th="dark"] .tag{background:#2b2616;color:#e6cc8c;border-color:#4d4227}
+[data-th="dark"] nav{background:rgba(14,26,22,.94);box-shadow:0 -8px 24px -12px rgba(0,0,0,.7)}
+[data-th="dark"] nav button.on,[data-th="dark"] nav button.on svg{color:var(--au2)}
+[data-th="dark"] nav button.on{background:linear-gradient(180deg,rgba(200,163,93,.2),transparent 70%)}
+[data-th="dark"] #rm .rsh,[data-th="dark"] #am .rsh{background:#12201b;color:var(--tx)}
+[data-th="dark"] #tt{background:#1d3a30;color:#fff}
+[data-th="dark"] .card.empty{background:linear-gradient(180deg,#1a1d14,#14180f);border-color:#5d5130}
+[data-th="dark"] .card.empty p,[data-th="dark"] a.mu{color:#d9b45f}
+[data-th="dark"] .sk i{background:linear-gradient(90deg,#1a2b25 25%,#233a32 50%,#1a2b25 75%);background-size:220% 100%}
+[data-th="dark"] .stp i{background:#263a33}.stp i.on{background:var(--au)}
+[data-th="dark"] .stars button{color:#3b4d46}[data-th="dark"] .stars button.on{color:var(--au)}
+[data-th="dark"] .dst{background:#1c2f28}[data-th="dark"] .dst i{background:#3f9a7c}
+[data-th="dark"] .dsc.up{background:#3a1f1d}[data-th="dark"] .dsc.dn{background:#173226}
+[data-th="dark"] div.dsx i{background:#3f9a7c}[data-th="dark"] div.dsx i.on{background:var(--au)}
+[data-th="dark"] .st b,[data-th="dark"] .pr,[data-th="dark"] .dsn{color:#f1f6f2}
+[data-th="dark"] .st b.bad,[data-th="dark"] .bad,[data-th="dark"] .up{color:var(--no)}
+[data-th="dark"] .st b.ok,[data-th="dark"] .ok,[data-th="dark"] .dn{color:var(--ok)}
+[data-th="dark"] .dsk.hot .dsn{color:var(--au2)}
+[data-th="dark"] .stk{box-shadow:0 10px 10px -12px rgba(0,0,0,.7)}
+[data-th="dark"] details.dt>summary{color:#e7efe9}
+.thb{display:inline-block;margin:0 0 8px;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu);font:inherit;font-size:12.5px;font-weight:600}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#m.en{animation:vin .22s ease-out}
+@media (prefers-reduced-motion:reduce){#m.en{animation:none}}
 </style>
 </head>
 <body>
@@ -165,7 +204,7 @@ div.dsx i{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0;op
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 25 · 2026-12-05</span></footer>
+<footer class="cr"><button id="thb" class="thb" type="button" onclick="thNext()"></button><br>إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 26 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -198,7 +237,13 @@ const map=u=>'https://www.google.com/maps/dir/?api=1&destination='+u.lat+','+u.l
 const arr=i=>i.prev==null||i.price==i.prev?'<span class="eq">▬</span>':i.price>i.prev?'<span class="up">▲</span>':'<span class="dn">▼</span>';
 function toast(t){const d=document.createElement('div');d.id='tt';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function err(t){const x=$('#er');if(x)x.textContent=t;return false}
-function go(v){view=v;sel=null;SH=null;EDI=null;PGS={};PGG={};cf='';MG={m:null,s:[],r:'retail',q:''};render();scrollTo(0,0)}
+
+const THL={auto:'المظهر: تلقائي',light:'المظهر: فاتح',dark:'المظهر: داكن'};
+function thApply(){const r=document.documentElement,t=r.dataset.thp||'auto',d=t=='dark'||(t=='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);r.dataset.th=d?'dark':'light';const b=document.getElementById('thb');if(b)b.textContent=THL[t];const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#06130f':'#0a211b'}
+function thNext(){const r=document.documentElement,o=['auto','dark','light'],t=o[(o.indexOf(r.dataset.thp||'auto')+1)%3];r.dataset.thp=t;try{t=='auto'?localStorage.removeItem('ain-th'):localStorage.setItem('ain-th',t)}catch(e){}thApply()}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',thApply)}catch(e){}
+thApply();
+function go(v){view=v;sel=null;SH=null;EDI=null;PGS={};PGG={};cf='';MG={m:null,s:[],r:'retail',q:''};render();scrollTo(0,0);const mm=$('#m');if(mm){mm.classList.remove('en');void mm.offsetWidth;mm.classList.add('en')}}
 function out(){if(confirm('هل تريد تسجيل الخروج؟')){FB.signOut(FB.auth).catch(()=>{}).then(()=>{if(FB.wipe)FB.wipe()})}}
 
 function ex(i){if(!i.exp)return 0;const d=(Date.parse(i.exp)-Date.now())/864e5;return d<0?2:d<=30?1:0}
