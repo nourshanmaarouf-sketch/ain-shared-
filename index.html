@@ -136,6 +136,22 @@ details.dt.fm{margin-top:14px;border-top:1px dashed var(--bd)}
 details.dt.flat>summary{padding:0;font-size:17px}
 @media (prefers-reduced-motion:reduce){#cb{transition:none!important}details.dt>summary::after{transition:none}}
 @media print{#cb{display:none!important}}
+.dsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dsk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;padding:14px;border:1px solid var(--bd);border-radius:16px;background:#fff;font:inherit;color:var(--tx);box-shadow:0 1px 2px rgba(10,33,27,.05),0 10px 24px -16px rgba(10,33,27,.28);transition:transform .12s;min-height:104px;cursor:pointer}
+.dsk:active{transform:scale(.98)}.dsk.hot{border-color:var(--au);background:linear-gradient(180deg,#fffaf0,#fff)}
+.dsn{font-size:28px;font-weight:800;color:var(--g);line-height:1.1;font-variant-numeric:tabular-nums}.dsk.hot .dsn{color:var(--au3)}
+.dsh{font-size:14px;font-weight:700}.dss{font-size:12.5px;color:var(--mu)}
+.card h3{font-size:17px;margin:0 0 12px;color:var(--g)}
+.dsb{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:var(--tx);padding:7px 0;min-height:40px;text-align:start}
+.dsb:not(:disabled){cursor:pointer}.dsb:disabled{opacity:1}
+.dsl{flex:0 0 38%;font-size:14px}.dst{flex:1;height:10px;border-radius:6px;background:#efe9d9;overflow:hidden}.dst i{display:block;height:100%;border-radius:6px;background:var(--g3)}
+.dsb.warn .dst i{background:var(--au)}.dsb.ok .dst i{background:var(--ok)}.dsb.no .dst i{background:var(--no)}
+.dsb b{flex:0 0 34px;text-align:end;font-variant-numeric:tabular-nums}
+div.dsx{display:flex;align-items:flex-end;gap:3px;height:84px;margin:8px 0 4px;padding:0}
+div.dsx i{flex:1;min-width:3px;background:var(--g3);border-radius:3px 3px 0 0;opacity:.75;cursor:pointer}div.dsx i.on{background:var(--au);opacity:1}
+.dsu{font-size:14px;margin:14px 0 4px;color:var(--mu)}
+.dsm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.dsm:last-of-type{border-bottom:0}
+.dsc{font-weight:800;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:20px;white-space:nowrap}.dsc.up{background:#fbe6e3;color:var(--no)}.dsc.dn{background:#e1f3ea;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -149,7 +165,7 @@ details.dt.flat>summary{padding:0;font-size:17px}
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 24 · 2026-12-04</span></footer>
+<footer class="cr">إعداد: م. نورشان حسان معروف<br><span id="ver" style="opacity:.6;font-size:11px">الإصدار 25 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -338,6 +354,65 @@ FB.setDoc(FB.doc(FB.db,'feedback',id),{r:RT,c:($('#rc').value||'').trim().slice(
 .catch(er=>{if(btn)btn.disabled=false;if((er.code||'')=='permission-denied'){try{localStorage.setItem(rkey(),'1')}catch(e2){}closeRT();toast('سبق أن قيّمت التطبيق، شكراً لك')}else x.textContent='تعذّر إرسال التقييم، تحقق من الاتصال وحاول مرة أخرى'})}
 function fbStat(){const f=D.f,n=f.length,sum=f.reduce((a,x)=>a+rv(x),0);return{n,avg:n?sum/n:0,dist:[5,4,3,2,1].map(k=>f.filter(x=>rv(x)==k).length)}}
 function fbCard(){const s=fbStat();return `<div class="card row" onclick="go('fb')" style="cursor:pointer"><div><b>تقييمات التطبيق</b><div class="mu">${s.n?s.n+' تقييم':'لا توجد تقييمات بعد'}</div></div><div><span class="pr">${s.n?s.avg.toFixed(1):'—'}</span> <span style="color:var(--au)">★</span></div></div>`}
+/* ===== لوحة المؤشرات (الرقابة): الحساب منفصل عن العرض ===== */
+let DSP=30,DSR='retail',DSM={k:null};const DSD=864e5;
+const dsAvg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function dsMed(a){const s=a.slice().sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function dsCalc(now,P,role){
+const t0=now-P*DSD,r={},sh=D.u.filter(u=>u.role=='retail'||u.role=='wholesale'),ap=sh.filter(u=>u.status=='approved'),apS=new Set(ap.map(u=>u.id));
+r.pend=sh.filter(u=>u.status=='pending').length;r.act=ap.length;r.actR=ap.filter(u=>u.role=='retail').length;r.actW=r.act-r.actR;
+r.susp=sh.filter(u=>u.status=='suspended').length;r.rej=sh.filter(u=>u.status=='rejected').length;
+const last={};let nI=0,upd=0,nw=0;
+D.i.forEach(i=>{if(!apS.has(i.uid))return;if(i.t>(last[i.uid]||0))last[i.uid]=i.t;if(ex(i)==2)return;nI++;i.h.forEach((p,k)=>{if(p[0]>t0&&p[0]<=now){if(k>0)upd++;else nw++}})});
+r.nI=nI;r.upd=upd;r.nw=nw;
+r.stale=ap.filter(u=>(last[u.id]||0)<now-14*DSD).map(u=>({u,t:last[u.id]||0})).sort((a,b)=>a.t-b.t);
+const C=D.c;r.cn={new:0,done:0,rej:0};C.forEach(c=>{if(r.cn[c.s]!=null)r.cn[c.s]++});
+const op=C.filter(c=>c.s=='new'&&typeof c.at=='number');r.old=op.length?Math.floor((now-Math.min(...op.map(c=>c.at)))/DSD):null;
+const inP=C.filter(c=>typeof c.at=='number'&&c.at>t0&&c.at<=now);r.cp=inP.length;
+const tp={};inP.forEach(c=>{tp[c.t]=(tp[c.t]||0)+1});r.types=Object.entries(tp).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,5);
+const nb=P>=90?13:P,w=P>=90?7*DSD:DSD,st=now-nb*w,hb=Array(nb).fill(0);inP.forEach(c=>{const k=Math.ceil((c.at-st)/w)-1;if(k>=0&&k<nb)hb[k]++});r.hb=hb;r.hw=w;r.hs=st;
+const gs=groups(role),mv=[];let up=0,dn=0,fl=0;
+gs.forEach(g=>{const pc=[],bs=[],ns=[];g.l.forEach(i=>{let b=null;for(const p of i.h){if(p[0]<=t0)b=p[1]}if(b>0){pc.push((i.price-b)/b*100);bs.push(b);ns.push(i.price)}});
+if(!pc.length)return;const ch=dsMed(pc);if(Math.abs(ch)<0.05)fl++;else if(ch>0)up++;else dn++;mv.push({g,ch,n:pc.length,b:dsAvg(bs),p:dsAvg(ns)})});
+r.up=up;r.dn=dn;r.fl=fl;r.base=mv.length;r.ng=gs.length;
+r.top=mv.filter(x=>x.ch>=0.05).sort((a,b)=>b.ch-a.ch).slice(0,5);r.bot=mv.filter(x=>x.ch<=-0.05).sort((a,b)=>a.ch-b.ch).slice(0,5);
+const hd={};ap.forEach(u=>{const h=(u.hood||'').trim()||'غير محدد';hd[h]=(hd[h]||0)+1});r.hoods=Object.entries(hd).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,6);
+return r}
+function dsGet(){const now=Date.now(),mi=Math.floor(now/60000),k=[D.u,D.i,D.c,D.f,D.a],m=DSM;
+if(m.k&&m.p==DSP&&m.r==DSR&&m.m==mi&&k.every((x,j)=>x===m.k[j]))return m.v;
+DSM={k,p:DSP,r:DSR,m:mi,now,v:dsCalc(now,DSP,DSR)};return DSM.v}
+const dsBar=(l,n,mx,c,f)=>`<button type="button" class="dsb ${c||''}" ${f?`onclick="${f}"`:'disabled'}><span class="dsl">${l}</span><span class="dst"><i style="width:${mx&&n?Math.max(3,n/mx*100):0}%"></i></span><b>${n}</b></button>`;
+const dsK=(n,t,s,f,hot)=>`<button type="button" class="dsk${hot?' hot':''}" onclick="${f}"><span class="dsn">${n}</span><span class="dsh">${t}</span><span class="dss">${s}</span></button>`;
+const dsPc=x=>(x>0?'+':'')+(Math.abs(x)>=10?x.toFixed(0):x.toFixed(1))+'%';
+function dsMv(l,c){return l.length?l.map(x=>`<div class="dsm"><div><b>${e(x.g.name)}${x.g.kind?' – '+e(x.g.kind):''}</b><div class="mu">${e(x.g.pack||'')} · من ${x.n} ${x.n==1?'تاجر':'تجار'} · ${fp(Math.round(x.b))} ← ${fp(Math.round(x.p))}</div></div><span class="dsc ${c}">${dsPc(x.ch)}</span></div>`).join(''):'<p class="mu">لا توجد مواد بهذا الاتجاه خلال الفترة.</p>'}
+function dsTip(k){const r=dsGet(),t=r.hs+(k+1)*r.hw,d=new Date(t-1),n=r.hb[k];const el=$('#dstip');if(el)el.textContent=(r.hw>DSD?'أسبوع ينتهي ':'')+fd(d)+' · '+n+(n==1?' بلاغ':' بلاغات');DST=k;document.querySelectorAll('.dsx i').forEach((b,j)=>b.classList.toggle('on',j==k))}
+let DST=-1;
+function dsCl(s){go('cl');cf=s;render()}
+function vDs(){DST=-1;const r=dsGet(),f=fbStat(),d=new Date(DSM.now),hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),cm=Math.max(1,...r.hb),cs=Math.max(1,r.cn.new,r.cn.done,r.cn.rej),tm=Math.max(1,...r.types.map(x=>x[1])),hm=Math.max(1,...r.hoods.map(x=>x[1]));
+return `<h2>لوحة المؤشرات</h2><p class="mu">محسوبة من البيانات الحالية · ${hh}</p>
+<div class="chips">${[7,30,90].map(p=>`<button class="${DSP==p?'on':''}" onclick="DSP=${p};render()">آخر ${p} يوماً</button>`).join('')}</div>
+<div class="dsg">${dsK(r.pend,'طلبات قيد المراجعة',r.pend?'تحتاج قراراً':'لا طلبات معلّقة',"go('req')",r.pend>0)}
+${dsK(r.act,'تجار فعّالون',r.actR+' تجزئة · '+r.actW+' جملة',"go('tr')")}
+${dsK(r.cn.new,'بلاغات قيد المراجعة',r.old==null?'لا بلاغات مفتوحة':'أقدمها منذ '+r.old+' يوم',"dsCl('new')",r.cn.new>0)}
+${dsK(r.nI,'مادة مسعّرة',r.nw+' جديدة · '+r.upd+' تحديث سعر',"go('all')")}
+${dsK(r.stale.length,'تجار لم يحدّثوا منذ 14 يوماً','من '+r.act+' فعّال',"(document.getElementById('dss')||{}).open=true;document.getElementById('dss')&&document.getElementById('dss').scrollIntoView({block:'center'})",r.stale.length>0)}
+${dsK(f.n?f.avg.toFixed(1)+' ★':'—','تقييم التطبيق',f.n+' تقييم',"go('fb')")}</div>
+<div class="card"><h3>البلاغات</h3>
+${dsBar(CS.new,r.cn.new,cs,'warn',"dsCl('new')")}${dsBar(CS.done,r.cn.done,cs,'ok',"dsCl('done')")}${dsBar(CS.rej,r.cn.rej,cs,'no',"dsCl('rej')")}
+<p class="mu" style="margin-top:14px">وردت خلال آخر ${DSP} يوماً: <b>${r.cp}</b>${DSP>=90?' (عمود لكل أسبوع)':' (عمود لكل يوم)'}</p>
+<div class="dsx" role="group" aria-label="البلاغات حسب الفترة">${r.hb.map((n,k)=>`<i style="height:${n?Math.max(8,n/cm*100):3}%" class="${DST==k?'on':''}" onclick="dsTip(${k})" role="button" tabindex="0" aria-label="${n}"></i>`).join('')}</div>
+<p class="mu" id="dstip" aria-live="polite">اضغط على عمود لعرض التفاصيل</p>
+${r.types.length?`<p class="mu" style="margin-top:10px">أكثر أنواع البلاغات في الفترة:</p>`+r.types.map(x=>dsBar(e(x[0]),x[1],tm,'')).join(''):''}</div>
+<div class="card"><h3>حركة الأسعار</h3>
+<div class="chips">${[['retail','تجزئة'],['wholesale','جملة']].map(c=>`<button class="${DSR==c[0]?'on':''}" onclick="DSR='${c[0]}';render()">${c[1]}</button>`).join('')}</div>
+<p class="mu">ارتفع <b>${r.up}</b> · انخفض <b>${r.dn}</b> · ثابت <b>${r.fl}</b> — من ${r.base} مادة لها سعر قبل بداية الفترة (من أصل ${r.ng}).</p>
+<h4 class="dsu">الأكثر ارتفاعاً</h4>${dsMv(r.top,'up')}<h4 class="dsu">الأكثر انخفاضاً</h4>${dsMv(r.bot,'dn')}
+<p class="mu" style="margin-top:12px">التغيّر = وسيط تغيّر أسعار التجار للمادة بين بداية الفترة والآن. لا تُحتسب إلا المواد المسعّرة قبل بداية الفترة. الأسعار يدخلها التجار بأنفسهم.</p></div>
+<div class="card"><h3>التجار</h3>
+${dsBar('تجزئة (معتمد)',r.actR,Math.max(1,r.actR,r.actW,r.pend,r.susp,r.rej),'ok',"go('tr')")}${dsBar('جملة (معتمد)',r.actW,Math.max(1,r.actR,r.actW,r.pend,r.susp,r.rej),'ok',"go('tr')")}${dsBar('قيد المراجعة',r.pend,Math.max(1,r.actR,r.actW,r.pend,r.susp,r.rej),'warn',"go('req')")}${dsBar('موقوف',r.susp,Math.max(1,r.actR,r.actW,r.pend,r.susp,r.rej),'no',"go('tr')")}${dsBar('مرفوض',r.rej,Math.max(1,r.actR,r.actW,r.pend,r.susp,r.rej),'no',"go('tr')")}
+${r.hoods.length?`<p class="mu" style="margin-top:14px">التجار الفعّالون حسب الحي:</p>`+r.hoods.map(x=>dsBar(e(x[0]),x[1],hm,'')).join(''):''}
+<details class="dt fm" id="dss" ${dto('dss')}><summary>تجار لم يحدّثوا أسعارهم منذ 14 يوماً (${r.stale.length})</summary>${r.stale.length?r.stale.slice(0,30).map(x=>`<div class="row" style="padding:6px 0"><span>${e(x.u.shop)} <span class="mu">· ${RL[x.u.role]}</span></span><span class="mu">${x.t?fd(x.t):'لم يضف مواد'}</span></div>`).join('')+(r.stale.length>30?`<p class="mu">وغيرهم ${r.stale.length-30}</p>`:''):'<p class="mu">كل التجار الفعّالين حدّثوا أسعارهم خلال 14 يوماً.</p>'}</details></div>
+<div class="card"><h3>آخر العمليات الرقابية</h3>${D.a.length?D.a.slice(0,5).map(x=>{const t=new Date(auMs(x));return `<div class="row" style="padding:6px 0"><span>${e(AUA[x.a]||x.a)}${x.v&&x.a!='item.del'&&x.a!='alias.add'?' ← '+e(AUV[x.v]||x.v):''}</span><span class="mu">${fd(t)}</span></div>`}).join(''):'<p class="mu">لا توجد عمليات مسجّلة بعد.</p>'}<button class="btn s" type="button" onclick="go('au')" style="margin-top:8px">عرض السجل الكامل</button></div>`}
 function auCard(){return `<div class="card row" onclick="go('au')" style="cursor:pointer"><div><b>سجل العمليات الرقابية</b><div class="mu">${D.a.length?'آخر '+D.a.length+' عملية':'لا توجد عمليات مسجّلة بعد'}</div></div><div class="mu">›</div></div>`}
 function vAu(){return `<button class="sm bk" onclick="go('tr')">رجوع ›</button><h2 style="margin:12px 0 4px">سجل العمليات الرقابية</h2><p class="mu" style="margin-bottom:12px">آخر العمليات التي نفّذتها الرقابة: موافقة/رفض/تعليق المنشآت، حذف المواد، دمج المواد وفكّه، وحالة البلاغات. الوقت من الخادم.</p><div id="aul">${auL()}</div>`}
 function vFb(){const s=fbStat(),mx=Math.max(1,...s.dist),RLB={retail:'تاجر تجزئة',wholesale:'تاجر جملة',citizen:'مواطن'};
@@ -351,12 +426,12 @@ function render(){let u=S&&me();if(S&&(!u||u.status!='approved'))S=u=null;if(!u)
 for(const ob of [$('#out'),$('#cbo')]){if(u){ob.style.display='flex';ob.innerHTML=IC.out+'<span>تسجيل الخروج</span>';ob.onclick=out}else{ob.style.display='none'}}
 let nav,h;
 if(!u){nav=[];if(view=='reg')h=vReg();else if(view=='cm')h=vCm();else if(view=='guide')h=vHome();else{view='home';h=vWel()}}
-else if(u.role=='admin'){nav=[['req','الطلبات'],['cl','الشكاوى'],['tr','التجار'],['all','المواد'],['pr','التقرير']];if(!['tr','pr','cl','all','fb','mg','au'].includes(view))view='req';h=view=='au'?vAu():view=='mg'?vMg():view=='all'?vAll():view=='tr'?vTr():view=='pr'?vPr():view=='cl'?vCl():view=='fb'?vFb():vReq()}
+else if(u.role=='admin'){nav=[['ds','المؤشرات'],['req','الطلبات'],['cl','الشكاوى'],['tr','التجار'],['all','المواد'],['pr','التقرير']];if(!['ds','req','tr','pr','cl','all','fb','mg','au'].includes(view))view='ds';h=view=='ds'?vDs():view=='au'?vAu():view=='mg'?vMg():view=='all'?vAll():view=='tr'?vTr():view=='pr'?vPr():view=='cl'?vCl():view=='fb'?vFb():vReq()}
 else{nav=[['my','موادي'],['mk','السوق'],['add','إضافة مادة'],['acc','حسابي']];if(!['add','acc','mk'].includes(view))view='my';h=view=='add'?vAdd():view=='acc'?vAcc():view=='mk'?vMk():vMy()}
 $('#rb').textContent=u?(u.role=='admin'?'منظومة الضابطة والرقابة التموينية':'منظومة ضبط الأسعار'):(view=='home'?'يرجى اختيار صفة الدخول':'منظومة الرقابة التموينية');
 $('#m').innerHTML=h;
 $('#nv').innerHTML=nav.map(n=>`<button class="${view==n[0]||((view=='fb'||view=='au')&&n[0]=='tr')||(view=='mg'&&n[0]=='all')?'on':''}" onclick="go('${n[0]}')">${NI[n[0]]||''}<span>${n[1]}</span></button>`).join('');if(u&&view=='acc')drawQR(u);{const nb=$('#nv');document.documentElement.style.setProperty('--nvh',(nb?nb.offsetHeight:0)+'px')}netUpd()}
-const NI={"req": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1z\"/><path d=\"M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16\"/></g><g stroke=\"url(#gd)\"><path d=\"M9 14l2 2 4-4.2\"/></g></svg>", "cl": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 7.5v3.6M12 13.4v.01\"/></g></svg>", "tr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M5 11v9h14v-9\"/><path d=\"M10 20v-5h4v5\"/></g><g stroke=\"url(#gd)\"><path d=\"M4 8l1.2-4A1 1 0 0 1 6.2 3h11.6a1 1 0 0 1 1 .8L20 8\"/><path d=\"M4 8a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 8\"/></g></svg>", "all": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M21 8l-9-5-9 5 9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 13v8\"/></g></svg>", "pr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 4v16h16\"/></g><g stroke=\"url(#gd)\"><path d=\"M8.5 16v-4M12.5 16V8.5M16.5 16v-6\"/></g></svg>", "my": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 6h11M9 12h11M9 18h11\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 6h.01M4.5 12h.01M4.5 18h.01\"/></g></svg>", "add": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 8v8M8 12h8\"/></g></svg>", "acc": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"8\" r=\"4\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5\"/></g></svg>"};
+const NI={"ds": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"4.5\" rx=\"1.5\"/><rect x=\"13\" y=\"11\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"7\" height=\"6.5\" rx=\"1.5\"/></g></svg>", "req": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 3.5h6a1 1 0 0 1 1 1V6H8V4.5a1 1 0 0 1 1-1z\"/><path d=\"M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16\"/></g><g stroke=\"url(#gd)\"><path d=\"M9 14l2 2 4-4.2\"/></g></svg>", "cl": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 4v-4H5.5A1.5 1.5 0 0 1 4 14.5z\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 7.5v3.6M12 13.4v.01\"/></g></svg>", "tr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M5 11v9h14v-9\"/><path d=\"M10 20v-5h4v5\"/></g><g stroke=\"url(#gd)\"><path d=\"M4 8l1.2-4A1 1 0 0 1 6.2 3h11.6a1 1 0 0 1 1 .8L20 8\"/><path d=\"M4 8a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 8\"/></g></svg>", "all": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M21 8l-9-5-9 5 9 5z\"/><path d=\"M3 8v8l9 5 9-5V8\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 13v8\"/></g></svg>", "pr": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M4 4v16h16\"/></g><g stroke=\"url(#gd)\"><path d=\"M8.5 16v-4M12.5 16V8.5M16.5 16v-6\"/></g></svg>", "my": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><path d=\"M9 6h11M9 12h11M9 18h11\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 6h.01M4.5 12h.01M4.5 18h.01\"/></g></svg>", "add": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"12\" r=\"9\"/></g><g stroke=\"url(#gd)\"><path d=\"M12 8v8M8 12h8\"/></g></svg>", "acc": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"currentColor\"><circle cx=\"12\" cy=\"8\" r=\"4\"/></g><g stroke=\"url(#gd)\"><path d=\"M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5\"/></g></svg>"};
 /* ===== الإصدار 18: رؤية متبادلة، تجميع ذكي، دمج المواد، تصدير ===== */
 const dg=s=>String(s==null?'':s).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-1776);
 const arN=s=>dg(s).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').toLowerCase().trim();
