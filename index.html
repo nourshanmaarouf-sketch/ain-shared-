@@ -301,7 +301,7 @@ main .sm.bk:active{background:rgba(10,33,27,.06)}
 </header>
 <div id="cb" aria-hidden="true"><img src="emblem.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'lg',textContent:'★'}))"><b>عين المستهلك – اللاذقية</b><button id="cbo" class="act" type="button"></button></div>
 <main id="m"></main>
-<footer class="cr">إعداد: م. نورشان حسان معروف<br><a href="#" class="pl" onclick="pol();return false">الخصوصية وشروط الاستخدام</a><span class="sp"> · </span><span id="ver" style="opacity:.6;font-size:11px">الإصدار 36 · 2026-12-05</span></footer>
+<footer class="cr">إعداد: م. نورشان حسان معروف<br><a href="#" class="pl" onclick="pol();return false">الخصوصية وشروط الاستخدام</a><span class="sp"> · </span><span id="ver" style="opacity:.6;font-size:11px">الإصدار 37 · 2026-12-05</span></footer>
 <nav id="nv"></nav>
 <div id="net" role="status" aria-live="polite" hidden><span id="nett"></span><button type="button" class="rb" onclick="location.reload()">تحديث</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -431,8 +431,18 @@ err(x&&x.code=='auth/email-already-in-use'?'هذا الرقم مسجل مسبق�
 
 function vMy(){const u=me(),l=D.i.filter(i=>i.uid==u.id);
 return `<div class="card"><h2>${e(u.shop)}</h2><p class="mu">${RL[u.role]} · ${l.length} / 1000 مادة</p></div>`+`<div id="myl">${myL()}</div>`}
+const cvK=()=>'ain-cv-'+(MYU()||'');
+function cvCard(){let d=0;try{d=localStorage.getItem(cvK())}catch(x){}if(d)return '';return '<div class="card"><h2 style="font-size:16px">أسعارك بالليرة القديمة؟</h2><p class="mu">إن كنت أدخلت أسعارك قبل اعتماد الليرة السورية الجديدة، اضغط «تحويل» ليقسم التطبيق أسعار موادك على 100 دفعة واحدة. يبقى سجل أسعارك السابق محفوظاً ويُعرَض مصحَّحاً.</p><div class="row" style="justify-content:flex-start;gap:8px"><button class="sm" onclick="cvOld()">تحويل أسعاري إلى الليرة الجديدة</button><button class="sm n" onclick="cvNo()">أسعاري بالجديدة أصلاً</button></div></div>'}
+function cvNo(){try{localStorage.setItem(cvK(),'1')}catch(x){}render()}
+async function cvOld(){const u=me(),l=D.i.filter(i=>i.uid==u.id&&i.price>=1);if(!l.length)return toast('لا توجد مواد للتحويل');
+const ok=await ask('تحويل الأسعار',`<p class="mu">سيُقسَم سعر كل مادة من موادك (${l.length}) على 100. مثال: ${fp(14000)} تصبح ${fp(140)}.</p><p class="mu">للتراجع عن أي سعر عدّله يدوياً من زر «تعديل».</p>`,'نعم، حوّل','إلغاء');if(!ok)return;
+const sk=await skew();if(sk!=null&&Math.abs(sk)>CLK)return toast('تاريخ ووقت جهازك غير مضبوطين، فعّل الضبط التلقائي ثم أعد المحاولة');
+const t=Date.now();let bad=0;
+await Promise.all(l.map(i=>{const np=Math.round(i.price)/100,hr=(i.hr||i.h).concat([[t,np]]);
+return FB.setDoc(FB.doc(FB.db,'items',i.id),{uid:i.uid,role:i.role,cid:i.cid,barcode:i.barcode,name:i.name,kind:i.kind,type:i.type,pack:i.pack,exp:i.exp,price:np,prev:null,t,h:hr.map(x=>({t:x[0],p:x[1]}))}).catch(x=>{bad++;console.error('cv',x)})}));
+if(bad)toast('تعذّر تحويل '+bad+' مادة، أعد المحاولة');else{try{localStorage.setItem(cvK(),'1')}catch(x){}toast('تم تحويل '+l.length+' مادة إلى الليرة الجديدة')}render()}
 const MYU=()=>{try{const u=me();return u&&u.role!='admin'?u.id:null}catch(x){return null}};
-function myL(){const u=me(),l=D.i.filter(i=>i.uid==u.id);return (l.length?'<p class="mu nt" style="margin:0 4px 10px">الأسعار بالليرة السورية الجديدة. استخدم «تعديل» لتغيير السعر أو «حذف» لإزالة المادة.</p>'+pgl('my',l,i=>`<div class="card"><div class="row"><b>${e(i.name)}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(i.type)}${i.kind?' · '+e(i.kind):''} · ${e(i.pack||'')}${expT(i)}</p>${i.barcode?`<p class="mu ltr" style="text-align:right">${e(i.barcode)}</p>`:''}<div class="row" style="justify-content:flex-start;gap:8px"><button class="sm" onclick="edit('${e(i.id)}')">تعديل</button><button class="sm n" onclick="del('${e(i.id)}')">حذف</button></div></div>`,''):'<div class="card empty cta"><p class="mu">لم تضف أي مادة بعد. ابدأ بإضافة أول مادة ليراها المستهلكون والرقابة.</p><button class="btn" onclick="go(\'add\')">أضف مادتك الأولى</button></div>')}
+function myL(){const u=me(),l=D.i.filter(i=>i.uid==u.id);return (l.length?cvCard()+'<p class="mu nt" style="margin:0 4px 10px">الأسعار بالليرة السورية الجديدة. استخدم «تعديل» لتغيير السعر أو «حذف» لإزالة المادة.</p>'+pgl('my',l,i=>`<div class="card"><div class="row"><b>${e(i.name)}</b><span class="pr">${fp(i.price)} ${arr(i)}</span></div><p class="mu">${e(i.type)}${i.kind?' · '+e(i.kind):''} · ${e(i.pack||'')}${expT(i)}</p>${i.barcode?`<p class="mu ltr" style="text-align:right">${e(i.barcode)}</p>`:''}<div class="row" style="justify-content:flex-start;gap:8px"><button class="sm" onclick="edit('${e(i.id)}')">تعديل</button><button class="sm n" onclick="del('${e(i.id)}')">حذف</button></div></div>`,''):'<div class="card empty cta"><p class="mu">لم تضف أي مادة بعد. ابدأ بإضافة أول مادة ليراها المستهلكون والرقابة.</p><button class="btn" onclick="go(\'add\')">أضف مادتك الأولى</button></div>')}
 const AUA={shop:'حالة منشأة',['item.del']:'حذف مادة',['alias.add']:'دمج مواد',['alias.del']:'فك دمج',cmp:'حالة بلاغ'},AUV={approved:'موافقة',rejected:'رفض',suspended:'تعليق',new:'قيد المراجعة',done:'تمت المعالجة',rej:'مرفوض'};
 const AU=(bt,a,g,v)=>bt.set(FB.doc(FB.db,'audit',Date.now().toString(36)+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>(b%36).toString(36)).join('')),{a,g:String(g).slice(0,200),v:String(v==null?'':v).slice(0,150),by:ADMU.id,at:FB.serverTimestamp()});
 const auMs=x=>x.at&&x.at.toMillis?x.at.toMillis():Date.now();
@@ -642,7 +652,7 @@ if(!old&&D.i.filter(i=>i.uid==u.id).length>=1000)return err('بلغت الحد �
 const cid=old?old.cid:(bc||'n'+Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>(b%36).toString(36)).join('')),id=old?old.id:u.id+'_'+cid;
 const sm=!!old&&old.price==pc;
 const save=()=>{if(SAV)return;if(navigator.onLine===false){err('لا يوجد اتصال بالإنترنت. لم يُحفظ شيء، أعد المحاولة عند عودة الاتصال');return}SAV=true;const bb=document.querySelector('#m .btn:not(.s)');if(bb)bb.disabled=true;
-const t=Date.now(),h=(old?old.h:[]).concat(sm?[]:[[t,pc]]);
+const t=Date.now(),h=(old?(old.hr||old.h):[]).concat(sm?[]:[[t,pc]]);
 const doc={uid:u.id,role:u.role,cid,barcode:old?old.barcode:bc,name:nm,kind:tp,type:ty0,pack:pk,exp:ex0,price:pc,prev:old?(sm?(old.prev==null?null:old.prev):old.price):null,t,h:h.map(x=>({t:x[0],p:x[1]}))};
 FB.setDoc(FB.doc(FB.db,'items',id),doc).then(()=>{SAV=false;toast(old?'تم حفظ التعديلات':'تمت إضافة المادة');go('my')}).catch(x=>{SAV=false;if(bb)bb.disabled=false;console.error('addI',x);err(/permission/.test((x&&x.code)||'')?'رفض الخادم الحفظ. تأكد أن تاريخ ووقت جهازك مضبوطان تلقائياً وأن حسابك فعّال، ثم أعد المحاولة':'تعذّر الحفظ، تحقق من الاتصال أو من حالة حسابك')})};
 const chk=async()=>{const sk=await skew();if(sk!=null&&Math.abs(sk)>CLK){err('تاريخ ووقت جهازك غير مضبوطين (الفارق نحو '+Math.round(Math.abs(sk)/60000)+' دقيقة). فعّل «ضبط التاريخ والوقت تلقائياً» من إعدادات الجهاز ثم أعد المحاولة');return}save()};
@@ -703,7 +713,9 @@ $('#nett').textContent=t;b.hidden=!t;b.querySelector('button').hidden=!bt}
 addEventListener('online',netUpd);addEventListener('offline',netUpd);
 function sub(k,r,f){if(un[k])un[k]();delete NERR[k];un[k]=FB.onSnapshot(r,x=>{if(NERR[k]){delete NERR[k];netUpd()}f(x)},er=>{if(!S&&/^(pv|cp|fb|own|au)$/.test(k))return;NERR[k]=(er&&er.code)||1;console.error('sub',k,er&&er.code);netUpd()})}
 function subShops(m){m=m===true?2:(m||0);if(SM===m&&un.sh)return;SM=m;const c=FB.collection(FB.db,'shops');sub('sh',m==2?c:m==1?FB.query(c,FB.where('status','==','approved')):FB.query(c,FB.where('status','==','approved'),FB.where('role','==','retail')),x=>{SHP=x.docs.map(d=>Object.assign({id:d.id},d.data()));rebuildU();DLc();rr()})}
-function subItems(all){const m=all?1:0;if(IM===m&&un.it)return;IM=m;const c=FB.collection(FB.db,'items');sub('it',all?c:FB.query(c,FB.where('role','==','retail')),x=>{D.i=x.docs.map(d=>{const v=d.data();v.id=d.id;v.h=(v.h||[]).map(y=>[y.t,y.p]);return v});DLc();rr()})}
+/* تصحيح عرض سلاسل الأسعار التي انتقلت من الليرة القديمة إلى الجديدة (÷100): تُقسَم النقاط السابقة على 100 في العرض فقط، ويبقى السجل الخام كما هو */
+const rdn=h=>{let k=-1;for(let i=1;i<h.length;i++){const r=h[i-1][1]/h[i][1];if(r>=85&&r<=118)k=i}return k<0?h:h.map((x,i)=>i<k?[x[0],x[1]/100]:x)};
+function subItems(all){const m=all?1:0;if(IM===m&&un.it)return;IM=m;const c=FB.collection(FB.db,'items');sub('it',all?c:FB.query(c,FB.where('role','==','retail')),x=>{D.i=x.docs.map(d=>{const v=d.data();v.id=d.id;v.h=(v.h||[]).map(y=>[y.t,y.p]);v.hr=v.h;v.h=rdn(v.h);if(v.prev>0&&v.price>0){const q=v.prev/v.price;if(q>=85&&q<=118)v.prev=v.prev/100}return v});DLc();rr()})}
 function subAdmin(){subShops(true);subItems(true);sub('pv',FB.collection(FB.db,'private'),x=>{PRV={};x.docs.forEach(d=>PRV[d.id]=d.data());rebuildU();rr()});sub('cp',FB.collection(FB.db,'complaints'),x=>{D.c=x.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);rr()});sub('fb',FB.collection(FB.db,'feedback'),x=>{D.f=x.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);rr()});sub('au',FB.query(FB.collection(FB.db,'audit'),FB.orderBy('at','desc'),FB.limit(200)),x=>{D.a=x.docs.map(d=>d.data());pgx('au')})}
 let stp='';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
