@@ -1,4 +1,4 @@
-const C='ain-v35',X='ain-ext-1',F=['./','index.html','manifest.json','emblem.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const C='ain-v36',X='ain-ext-1',F=['./','index.html','manifest.json','emblem.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 /* موارد خارجية ثابتة (نسخ محددة) تُحفظ لتعمل الشاشات بلا إنترنت: وحدات Firebase، خط IBM Plex، مكتبتا QR وExcel */
 const EXT=u=>/^https:\/\/(www\.gstatic\.com\/firebasejs\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/|cdnjs\.cloudflare\.com\/ajax\/libs\/)/.test(u);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))));self.skipWaiting()});
